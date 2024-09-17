@@ -1,0 +1,21 @@
+8/3/2024 11:16:48 PM -----------DBASoLieu层_错误-----------
+8/3/2024 11:16:48 PM SELECT * FROM ShopEvent
+8/3/2024 11:16:48 PM Invalid object name 'ShopEvent'.
+8/3/2024 11:16:48 PM -----------DBASoLieu层_错误-----------
+8/3/2024 11:16:48 PM SELECT * FROM TBL_Bonus_TTTrangBi_TheoCuongHoa
+8/3/2024 11:16:48 PM Invalid object name 'TBL_Bonus_TTTrangBi_TheoCuongHoa'.
+8/3/2024 11:16:48 PM -----------DBASoLieu层_错误-----------
+8/3/2024 11:16:48 PM SELECT * FROM TBL_DaTauSettings
+8/3/2024 11:16:48 PM Invalid object name 'TBL_DaTauSettings'.
+8/3/2024 11:16:48 PM -----------DBASoLieu层_错误-----------
+8/3/2024 11:16:48 PM SELECT * FROM TBL_TMDC_RewardSettings
+8/3/2024 11:16:48 PM Invalid object name 'TBL_TMDC_RewardSettings'.
+8/3/2024 11:16:48 PM -----------DBASoLieu层_错误-----------
+8/3/2024 11:16:48 PM SELECT * FROM TBL_ThietLapBiTich
+8/3/2024 11:16:48 PM Invalid object name 'TBL_ThietLapBiTich'.
+8/3/2024 11:16:48 PM -----------DBASoLieu层_错误-----------
+8/3/2024 11:16:48 PM SELECT * FROM TBL_ToHopBiTich
+8/3/2024 11:16:48 PM Invalid object name 'TBL_ToHopBiTich'.
+8/3/2024 11:16:48 PM -----------DBASoLieu层_错误-----------
+8/3/2024 11:16:48 PM SELECT * FROM TBL_ThietLapBiTich_KyNangDB
+8/3/2024 11:16:48 PM Invalid object name 'TBL_ThietLapBiTich_KyNangDB'.

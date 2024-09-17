@@ -1,0 +1,591 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProjectGuid>{C6661062-E828-4AB9-B7B3-22114910A62A}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>RxjhServer</RootNamespace>
+    <AssemblyName>RxjhServer</AssemblyName>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>RxjhServer.ico</ApplicationIcon>
+    <StartupObject>RxjhServer.Form1</StartupObject>
+    <TargetFrameworkProfile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="lua51, Version=0.0.0.0, Culture=neutral, PublicKeyToken=1e1fb15b02227b8a, processorArchitecture=x86">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\SVhiephackv21\GameServer22\GameServer1\lua51.dll</HintPath>
+    </Reference>
+    <Reference Include="LuaInterface">
+      <HintPath>D:\SVhiephackv21\GameServer22\GameServer1\LuaInterface.dll</HintPath>
+    </Reference>
+    <Reference Include="MoonSharp.Interpreter, Version=2.0.0.0, Culture=neutral, PublicKeyToken=921e73ce94aa17f8, processorArchitecture=MSIL">
+      <HintPath>..\packages\MoonSharp.2.0.0.0\lib\net40-client\MoonSharp.Interpreter.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>D:\SVhiephackv21\GameServer22\GameServer1\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System">
+      <HintPath>D:\SVhiephackv21\GameServer22\GameServer1\System.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data">
+      <HintPath>D:\SVhiephackv21\GameServer22\GameServer1\System.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Design">
+      <HintPath>D:\SVhiephackv21\GameServer22\GameServer1\System.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <HintPath>D:\SVhiephackv21\GameServer22\GameServer1\System.Drawing.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management">
+      <HintPath>D:\SVhiephackv21\GameServer22\GameServer1\System.Management.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms">
+      <HintPath>D:\SVhiephackv21\GameServer22\GameServer1\System.Windows.Forms.dll</HintPath>
+    </Reference>
+    <Reference Include="System.XML" />
+  </ItemGroup>
+  <ItemGroup>
+    <AppDesigner Include="Properties\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="AccountOfflineClass.cs" />
+    <Compile Include="AscQigongOptionClass.cs" />
+    <Compile Include="AtapiDevice.cs" />
+    <Compile Include="AtapiDevicea.cs" />
+    <Compile Include="AtServerConnect.cs" />
+    <Compile Include="AuctionSettingsClass.cs" />
+    <Compile Include="BaseLock.cs" />
+    <Compile Include="BbgSellClass.cs" />
+    <Compile Include="bbg\AuthServer.cs" />
+    <Compile Include="bbg\ClientConnection.cs" />
+    <Compile Include="bbg\Listener.cs" />
+    <Compile Include="bbg\SockClienT.cs" />
+    <Compile Include="BigInteger.cs" />
+    <Compile Include="BinIP.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BinIP.Designer.cs">
+      <DependentUpon>BinIP.cs</DependentUpon>
+    </Compile>
+    <Compile Include="BonusItemByUpgradeClass.cs" />
+    <Compile Include="BossMapSettingsClass.cs" />
+    <Compile Include="Buffer.cs" />
+    <Compile Include="BufferPool.cs" />
+    <Compile Include="BuffGuildLevelClass.cs" />
+    <Compile Include="BuffTanThuClass.cs" />
+    <Compile Include="CheckinClass.cs" />
+    <Compile Include="CheckStore.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CheckStore.Designer.cs">
+      <DependentUpon>CheckStore.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Class2.cs" />
+    <Compile Include="Class21.cs" />
+    <Compile Include="Class3.cs" />
+    <Compile Include="Class9.cs" />
+    <Compile Include="ClassCRC32.cs" />
+    <Compile Include="ClassDllImport.cs" />
+    <Compile Include="ClassRSA.cs" />
+    <Compile Include="ConfigClass.cs" />
+    <Compile Include="CongThanhClass.cs" />
+    <Compile Include="Connect.cs" />
+    <Compile Include="CRC32.cs" />
+    <Compile Include="DaTauSettingClass.cs" />
+    <Compile Include="DbClss\Config.cs" />
+    <Compile Include="DbClss\DBA.cs" />
+    <Compile Include="DbClss\DbClass.cs" />
+    <Compile Include="DbClss\DbPoolClass.cs" />
+    <Compile Include="DbClss\ItmesIDClass.cs" />
+    <Compile Include="DbClss\RxjhClass.cs" />
+    <Compile Include="DbClss\SqlDBA.cs" />
+    <Compile Include="DNGuard\NonSecureAttribute.cs" />
+    <Compile Include="DNGuard\ObfuscationAttribute.cs" />
+    <Compile Include="DNGuard\SecureCallbackMethodAttribute.cs" />
+    <Compile Include="DNGuard\SecureMethodAttribute.cs" />
+    <Compile Include="DriverStatus.cs" />
+    <Compile Include="DropClass.cs" />
+    <Compile Include="DropOptionsClass.cs" />
+    <Compile Include="DropShuXClass.cs" />
+    <Compile Include="Encryption_Key.cs" />
+    <Compile Include="EventClass.cs" />
+    <Compile Include="EventClassNew.cs" />
+    <Compile Include="EventHangMaClass.cs" />
+    <Compile Include="EventSink.cs" />
+    <Compile Include="EventTopClass.cs" />
+    <Compile Include="EvePVPClass.cs" />
+    <Compile Include="ExpForLevelClass.cs" />
+    <Compile Include="FlickerFreePanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ForceWarRewardsClass.cs" />
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form10.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form10.Designer.cs">
+      <DependentUpon>Form10.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form12.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form12.Designer.cs">
+      <DependentUpon>Form12.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form2.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form2.Designer.cs">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form3.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form3.Designer.cs">
+      <DependentUpon>Form3.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form4.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form4.Designer.cs">
+      <DependentUpon>Form4.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form7.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form7.Designer.cs">
+      <DependentUpon>Form7.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormCopyText.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormCopyText.Designer.cs">
+      <DependentUpon>FormCopyText.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FormUserPT.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FormUserPT.Designer.cs">
+      <DependentUpon>FormUserPT.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmCreateItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmCreateItem.Designer.cs">
+      <DependentUpon>frmCreateItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmShowKC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmShowKC.Designer.cs">
+      <DependentUpon>frmShowKC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="GClass25.cs" />
+    <Compile Include="GDelegate5.cs" />
+    <Compile Include="GetVersionOutParams.cs" />
+    <Compile Include="GiftCodeRewardsClass.cs" />
+    <Compile Include="GuildSupportSettingsClass.cs" />
+    <Compile Include="HardDiskInfo.cs" />
+    <Compile Include="HardwareInfo.cs" />
+    <Compile Include="Hasher.cs" />
+    <Compile Include="HatchItemClass.cs" />
+    <Compile Include="HcItimesClass.cs" />
+    <Compile Include="HelperTools\Converter.cs" />
+    <Compile Include="HonChienNMHClass.cs" />
+    <Compile Include="HonChienTopClass.cs" />
+    <Compile Include="IdeRegs.cs" />
+    <Compile Include="IdSector.cs" />
+    <Compile Include="ItemGroupClass.cs" />
+    <Compile Include="ItemInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ItemInfo.Designer.cs">
+      <DependentUpon>ItemInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ItemOp.cs" />
+    <Compile Include="ItemOptionClass.cs" />
+    <Compile Include="ItemSellClass.cs" />
+    <Compile Include="ItemUseClass.cs" />
+    <Compile Include="IThreadSafeDictionary.cs" />
+    <Compile Include="Itimesx.cs" />
+    <Compile Include="ItmeClass.cs" />
+    <Compile Include="IWUser.cs" />
+    <Compile Include="KillClass.cs" />
+    <Compile Include="ListViewColumnSorter.cs" />
+    <Compile Include="ListViewHelper.cs" />
+    <Compile Include="loader\Class4.cs" />
+    <Compile Include="loader\Class8.cs" />
+    <Compile Include="loader\DefaultFormatProvider.cs" />
+    <Compile Include="loader\GClass0.cs" />
+    <Compile Include="loader\GClass1.cs" />
+    <Compile Include="loader\GClass10.cs" />
+    <Compile Include="loader\GClass11.cs" />
+    <Compile Include="loader\GClass12.cs" />
+    <Compile Include="loader\GClass13.cs" />
+    <Compile Include="loader\GClass14.cs" />
+    <Compile Include="loader\GClass15.cs" />
+    <Compile Include="loader\GClass16.cs" />
+    <Compile Include="loader\GClass17.cs" />
+    <Compile Include="loader\GClass18.cs" />
+    <Compile Include="loader\GClass19.cs" />
+    <Compile Include="loader\GClass2.cs" />
+    <Compile Include="loader\GClass20.cs" />
+    <Compile Include="loader\GClass21.cs" />
+    <Compile Include="loader\GClass3.cs" />
+    <Compile Include="loader\GClass4.cs" />
+    <Compile Include="loader\GClass5.cs" />
+    <Compile Include="loader\GClass6.cs" />
+    <Compile Include="loader\GClass7.cs" />
+    <Compile Include="loader\GClass8.cs" />
+    <Compile Include="loader\GClass9.cs" />
+    <Compile Include="loader\GInterface0.cs" />
+    <Compile Include="loader\GInterface1.cs" />
+    <Compile Include="loader\GInterface2.cs" />
+    <Compile Include="loader\GStruct0.cs" />
+    <Compile Include="loader\GStruct1.cs" />
+    <Compile Include="loader\ILReader.cs" />
+    <Compile Include="loader\MethodBaseILProvider.cs" />
+    <Compile Include="loader\ModuleScopeTokenResolver.cs" />
+    <Compile Include="Lock.cs" />
+    <Compile Include="Locks.cs" />
+    <Compile Include="logo.cs" />
+    <Compile Include="LRUCacheHelper.cs" />
+    <Compile Include="MagicQigongClass.cs" />
+    <Compile Include="MapClass.cs" />
+    <Compile Include="MemberOfflineClass.cs" />
+    <Compile Include="Memory.cs" />
+    <Compile Include="Messagee.cs" />
+    <Compile Include="MessageeDelegatee.cs" />
+    <Compile Include="MessageeDelegaterE.cs" />
+    <Compile Include="Microsoft\CodeAnalysis\EmbeddedAttribute.cs" />
+    <Compile Include="MissionClass.cs" />
+    <Compile Include="MonSterClss.cs" />
+    <Compile Include="MoveClass.cs" />
+    <Compile Include="MoveVector.cs" />
+    <Compile Include="NetSet.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NetSet.Designer.cs">
+      <DependentUpon>NetSet.cs</DependentUpon>
+    </Compile>
+    <Compile Include="NetStateGuangbo.cs" />
+    <Compile Include="Network\AppState.cs" />
+    <Compile Include="Network\ByteQueue.cs" />
+    <Compile Include="Network\CapacityExceededException.cs" />
+    <Compile Include="Network\CastMode.cs" />
+    <Compile Include="Network\ClientInfo.cs" />
+    <Compile Include="Network\FetchResult.cs" />
+    <Compile Include="Network\HandleResult.cs" />
+    <Compile Include="Network\in_addr.cs" />
+    <Compile Include="Network\Listener.cs" />
+    <Compile Include="Network\NetState.cs" />
+    <Compile Include="Network\PacketReader.cs" />
+    <Compile Include="Network\SendingClass.cs" />
+    <Compile Include="Network\SendPolicy.cs" />
+    <Compile Include="Network\SendQueue.cs" />
+    <Compile Include="Network\ServiceState.cs" />
+    <Compile Include="Network\sockaddr_in.cs" />
+    <Compile Include="Network\SocketError.cs" />
+    <Compile Include="Network\SocketOperation.cs" />
+    <Compile Include="Network\TcpServer.cs" />
+    <Compile Include="Network\TcpServerEvent.cs" />
+    <Compile Include="Network\WSABUF.cs" />
+    <Compile Include="NpcClass.cs" />
+    <Compile Include="NpcDropClass.cs" />
+    <Compile Include="NpcList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="NpcList.Designer.cs">
+      <DependentUpon>NpcList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="OpenChestClass.cs" />
+    <Compile Include="OpenClass.cs" />
+    <Compile Include="PBHangMaSettingClass.cs" />
+    <Compile Include="PhoBanPhongHoThanDienClass.cs" />
+    <Compile Include="PHTD_SettingClass.cs" />
+    <Compile Include="PillClass.cs" />
+    <Compile Include="Players.cs" />
+    <Compile Include="PlayersBes.cs" />
+    <Compile Include="PlayGjClass.cs" />
+    <Compile Include="Pointx.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Properties\Resources.Designer.cs">
+      <DependentUpon>Resources.resx</DependentUpon>
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <Compile Include="PVPClass.cs" />
+    <Compile Include="QigongControl.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QigongControl.Designer.cs">
+      <DependentUpon>QigongControl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="QigongControlDetail.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="QigongControlDetail.Designer.cs">
+      <DependentUpon>QigongControlDetail.cs</DependentUpon>
+    </Compile>
+    <Compile Include="QiGongModel.cs" />
+    <Compile Include="QigongOptionClass.cs" />
+    <Compile Include="RandomItemOptionsClass.cs" />
+    <Compile Include="RandomOrbOptionsClass.cs" />
+    <Compile Include="RandomPositionClass.cs" />
+    <Compile Include="RC6.cs" />
+    <Compile Include="ReadLock.cs" />
+    <Compile Include="ReadOnlyLock.cs" />
+    <Compile Include="RebornClass.cs" />
+    <Compile Include="RemoveClientDelegateE.cs" />
+    <Compile Include="RemoveWGClientDelegate.cs" />
+    <Compile Include="Reverser.cs" />
+    <Compile Include="ReverserInfo.cs" />
+    <Compile Include="RewardEventSettingClass.cs" />
+    <Compile Include="RNG.cs" />
+    <Compile Include="RxjhTool\Customer.cs" />
+    <Compile Include="RxjhTool\CustomProperty.cs" />
+    <Compile Include="RxjhTool\CustomPropertyCollection.cs" />
+    <Compile Include="RxjhTool\CustomPropertyDescriptor.cs" />
+    <Compile Include="RxjhTool\GClass22.cs" />
+    <Compile Include="RxjhTool\GClass23.cs" />
+    <Compile Include="RxjhTool\GClass24.cs" />
+    <Compile Include="RxjhTool\HelperTools.cs" />
+    <Compile Include="RxjhTool\MyCanVatPhamCollectionEditor.cs" />
+    <Compile Include="RxjhTool\MyNhiemVu_GiaiDoanCollectionEditor.cs" />
+    <Compile Include="RxjhTool\MyPhanThuongVatPhamCollectionEditor.cs" />
+    <Compile Include="RxjhTool\NhiemVuClass.cs" />
+    <Compile Include="RxjhTool\NhiemVu_GiaiDoanClass.cs" />
+    <Compile Include="RxjhTool\NhiemVu_YeuCaiVatPhamCLass.cs" />
+    <Compile Include="RxjhTool\SpellingOptionsConverter.cs" />
+    <Compile Include="RxjhTool\YbiClass.cs" />
+    <Compile Include="RxjhTool\YbiForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RxjhTool\YbiForm.Designer.cs">
+      <DependentUpon>YbiForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="RxjhTool\YbQForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="RxjhTool\YbQForm.Designer.cs">
+      <DependentUpon>YbQForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ScriptClass.cs" />
+    <Compile Include="Sdk.cs" />
+    <Compile Include="SecureMethodAttribute.cs" />
+    <Compile Include="SendCmdInParams.cs" />
+    <Compile Include="SendCmdOutParams.cs" />
+    <Compile Include="ServerList.cs" />
+    <Compile Include="SetTrangBi_BonusClass.cs" />
+    <Compile Include="SeveClass.cs" />
+    <Compile Include="ShopClass.cs" />
+    <Compile Include="Show1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Show1.Designer.cs">
+      <DependentUpon>Show1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SocketConnectEventArgs.cs" />
+    <Compile Include="SocketConnectEventHandler.cs" />
+    <Compile Include="SpinClass.cs" />
+    <Compile Include="StoneConfig.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="StoneConfig.Designer.cs">
+      <DependentUpon>StoneConfig.cs</DependentUpon>
+    </Compile>
+    <Compile Include="SummonBossClass.cs" />
+    <Compile Include="SymmetricMethod.cs" />
+    <Compile Include="System\Runtime\CompilerServices\RefSafetyRulesAttribute.cs" />
+    <Compile Include="ThanMaDaiChienEventClass.cs" />
+    <Compile Include="ThanMaDaiChienTopClass.cs" />
+    <Compile Include="ThietLapBiTichClass.cs" />
+    <Compile Include="ThietLapBiTich_KyNangDBClass.cs" />
+    <Compile Include="ThietLap_HinhPhatDiemToiAcClass.cs" />
+    <Compile Include="ThreadSafeDictionary.cs" />
+    <Compile Include="ThreadWithState.cs" />
+    <Compile Include="Timer1.cs" />
+    <Compile Include="TimerCallback.cs" />
+    <Compile Include="TimerPriority.cs" />
+    <Compile Include="TimerProfile.cs" />
+    <Compile Include="TimerStateCallback.cs" />
+    <Compile Include="TMDCRewardSettingsClass.cs" />
+    <Compile Include="ToHopBiTichClass.cs" />
+    <Compile Include="TxtClass.cs" />
+    <Compile Include="UpgradeItemClass.cs" />
+    <Compile Include="UpgradeQualityJewelryClass.cs" />
+    <Compile Include="UpgradeStoneClass.cs" />
+    <Compile Include="UserClass.cs" />
+    <Compile Include="UserIdList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserIdList.Designer.cs">
+      <DependentUpon>UserIdList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="UserList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UserList.Designer.cs">
+      <DependentUpon>UserList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Utility.cs" />
+    <Compile Include="VipMemberClass.cs" />
+    <Compile Include="Wedding.cs" />
+    <Compile Include="WGHandler.cs" />
+    <Compile Include="WGServer.cs" />
+    <Compile Include="WGSockClient.cs" />
+    <Compile Include="World.cs" />
+    <Compile Include="WorldBossClass.cs" />
+    <Compile Include="WorldBossTopClass.cs" />
+    <Compile Include="WriteLock.cs" />
+    <Compile Include="WUserBase.cs" />
+    <Compile Include="WUserManager.cs" />
+    <Compile Include="X_Auto_Ofline_Class.cs" />
+    <Compile Include="X_Bach_Bao_Cac_Loai.cs" />
+    <Compile Include="X_Bang_Chien_Class.cs" />
+    <Compile Include="X_Bang_Phai_Chien_HuyetChien.cs" />
+    <Compile Include="X_Bang_Phai_Chien_MonChien.cs" />
+    <Compile Include="X_Cai_Ruong_Dua_Nguyen_Bao_Loai.cs" />
+    <Compile Include="X_Character_Template_Class.cs" />
+    <Compile Include="X_Che_Duoc_Can_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Che_Duoc_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Che_Tac_Can_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Che_Tac_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Cong_Huu_Duoc_Pham_Loai.cs" />
+    <Compile Include="X_Cong_Kich_Loai.cs" />
+    <Compile Include="X_Cong_Kich_Xac_Nhan_Loai.cs" />
+    <Compile Include="X_Cong_Thanh_Chien.cs" />
+    <Compile Include="X_Cong_Thanh_So_Lieu.cs" />
+    <Compile Include="X_Dang_Cap_Ban_Thuong_Loai.cs" />
+    <Compile Include="X_Di_Thuong_Mat_Mau_Trang_Thai_Loai.cs" />
+    <Compile Include="X_Di_Thuong_Roi_Lam_Trang_Thai_Loai.cs" />
+    <Compile Include="X_Di_Thuong_Trang_Thai_Cong_Kich_Loai.cs" />
+    <Compile Include="X_Di_Thuong_Trang_Thai_Loai.cs" />
+    <Compile Include="X_Di_Thuong_Trang_Thai_Phong_Ngu_Loai.cs" />
+    <Compile Include="X_Giai_Doan_Ban_Thuong_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Giai_Doan_Can_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Giao_Dich_Loai.cs" />
+    <Compile Include="X_Khi_Cong_Loai.cs" />
+    <Compile Include="X_Khi_Cong_Tang_Them_Thuoc_Tinh.cs" />
+    <Compile Include="X_Khi_Cong_Thuoc_Tinh.cs" />
+    <Compile Include="X_Kiem_Tra_Thiet_Bi_Loai.cs" />
+    <Compile Include="X_Kiem_Tra_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Linh_Thu_Loai.cs" />
+    <Compile Include="X_Mat_Dat_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Mon_Phai_Thanh_Vien.cs" />
+    <Compile Include="X_Mon_Phai_Xep_Hang.cs" />
+    <Compile Include="X_Nguoi_Choi_Ngoai_Tuyen.cs" />
+    <Compile Include="X_Nguoi_Cua_Hang_Loai.cs" />
+    <Compile Include="X_Nguoi_Cua_Hang_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Nguoi_Truyen_Thu_Loai.cs" />
+    <Compile Include="X_Nhiem_Vu_Can_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Nhiem_Vu_Giai_Doan_Loai.cs" />
+    <Compile Include="X_Nhiem_Vu_Loai.cs" />
+    <Compile Include="X_Nhiem_Vu_So_Lieu.cs" />
+    <Compile Include="X_Nhiem_Vu_Su_Kien_Loai.cs" />
+    <Compile Include="X_Nhiem_Vu_Thu_Hoach_Duoc_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Nhiem_Vu_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Quan_Cong_Kich_Loai.cs" />
+    <Compile Include="X_ShopBangHoi_Class.cs" />
+    <Compile Include="X_Shop_Event_Class.cs" />
+    <Compile Include="X_Su_Do_Loai.cs" />
+    <Compile Include="X_Su_Tu_Hong_Class.cs" />
+    <Compile Include="X_Thang_Thien_Khi_Cong_Loai.cs" />
+    <Compile Include="X_Thang_Thien_Khi_Cong_Tong_Loai.cs" />
+    <Compile Include="X_Than_Nu_Di_Thuong_Trang_Thai_Loai.cs" />
+    <Compile Include="X_Them_Vao_Trang_Thai_Loai.cs" />
+    <Compile Include="X_Them_Vao_Trang_Thai_New_Loai.cs" />
+    <Compile Include="X_Thoi_Gian_Duoc_Pham_Loai.cs" />
+    <Compile Include="X_Thong_Cao_Loai.cs" />
+    <Compile Include="X_Thuoc_Tinh.cs" />
+    <Compile Include="X_Tien_Ma_Chien_Tuan_Hoan_Thong_Cao.cs" />
+    <Compile Include="X_Toa_Do_Class.cs" />
+    <Compile Include="X_Toa_Do_Loai.cs" />
+    <Compile Include="X_To_Doi_Class.cs" />
+    <Compile Include="X_Tram_Mieng_Mot_Loi_Class.cs" />
+    <Compile Include="X_Trao_Doi_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Vat_Pham_Giao_Dich_Loai.cs" />
+    <Compile Include="X_Vat_Pham_Loai.cs" />
+    <Compile Include="X_Vinh_Du_Class.cs" />
+    <Compile Include="X_Vo_Cong_Loai.cs" />
+    <Compile Include="X_Xong_Quan_Dia_Do_Loai.cs" />
+    <Compile Include="X_Xung_Hao_Duoc_Pham_Loai.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="BinIP.resx">
+      <DependentUpon>BinIP.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CheckStore.resx">
+      <DependentUpon>CheckStore.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form2.resx">
+      <DependentUpon>Form2.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmCreateItem.resx">
+      <DependentUpon>frmCreateItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ItemInfo.resx">
+      <DependentUpon>ItemInfo.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NetSet.resx">
+      <DependentUpon>NetSet.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="NpcList.resx">
+      <DependentUpon>NpcList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserIdList.resx">
+      <DependentUpon>UserIdList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UserList.resx">
+      <DependentUpon>UserList.cs</DependentUpon>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="app.manifest" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>

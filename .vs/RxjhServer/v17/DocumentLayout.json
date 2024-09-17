@@ -1,0 +1,217 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\v22-main\\v22-main 2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|d:\\v22-main\\v22-main 2\\rxjhserver\\players.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\players.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|D:\\v22-main\\v22-main 2\\rxjhserver\\playersbes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\playersbes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|D:\\v22-main\\v22-main 2\\rxjhserver\\world.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\world.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|D:\\v22-main\\v22-main 2\\rxjhserver\\thanmadaichieneventclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\thanmadaichieneventclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|D:\\v22-main\\v22-main 2\\rxjhserver\\x_auto_ofline_class.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\x_auto_ofline_class.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|D:\\v22-main\\v22-main 2\\rxjhserver\\honchiennmhclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\honchiennmhclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|D:\\v22-main\\v22-main 2\\rxjhserver\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|D:\\v22-main\\v22-main 2\\rxjhserver\\iteminfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\iteminfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|D:\\v22-main\\v22-main 2\\rxjhserver\\eventhangmaclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\eventhangmaclass.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|D:\\v22-main\\v22-main 2\\rxjhserver\\userlist.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\userlist.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|D:\\v22-main\\v22-main 2\\rxjhserver\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|D:\\v22-main\\v22-main 2\\rxjhserver\\network\\listener.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C6661062-E828-4AB9-B7B3-22114910A62A}|RxjhServer\\RxjhServer.csproj|solutionrelative:rxjhserver\\network\\listener.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "ThanMaDaiChienEventClass.cs",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\ThanMaDaiChienEventClass.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\ThanMaDaiChienEventClass.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\ThanMaDaiChienEventClass.cs",
+              "RelativeToolTip": "RxjhServer\\ThanMaDaiChienEventClass.cs",
+              "ViewState": "AQIAAB4BAAAAAAAAAAAIwCoBAAAEAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-16T15:49:47.283Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "X_Auto_Ofline_Class.cs",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\X_Auto_Ofline_Class.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\X_Auto_Ofline_Class.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\X_Auto_Ofline_Class.cs",
+              "RelativeToolTip": "RxjhServer\\X_Auto_Ofline_Class.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAsAAAADAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-16T15:46:08.346Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "HonChienNMHClass.cs",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\HonChienNMHClass.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\HonChienNMHClass.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\HonChienNMHClass.cs",
+              "RelativeToolTip": "RxjhServer\\HonChienNMHClass.cs",
+              "ViewState": "AQIAACUAAAAAAAAAAAA0wDcAAAAOAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-16T15:33:47.526Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ItemInfo.cs",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\ItemInfo.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\ItemInfo.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\ItemInfo.cs",
+              "RelativeToolTip": "RxjhServer\\ItemInfo.cs",
+              "ViewState": "AQIAAI0CAAAAAAAAAAAqwJoCAAARAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-16T15:20:37.529Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "World.cs",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\World.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\World.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\World.cs",
+              "RelativeToolTip": "RxjhServer\\World.cs",
+              "ViewState": "AQIAAOEyAAAAAAAAAAAtwPEyAAAXAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-01T14:48:59.516Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\Form1.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\Form1.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\Form1.cs",
+              "RelativeToolTip": "RxjhServer\\Form1.cs",
+              "ViewState": "AQIAANwHAAAAAAAAAAAQwOsHAAAYAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-08-25T16:50:33.669Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Players.cs",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\Players.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\Players.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\Players.cs",
+              "RelativeToolTip": "RxjhServer\\Players.cs",
+              "ViewState": "AQIAAIFyAQAAAAAAAAAtwJdyAQBPAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-08-03T19:58:03.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PlayersBes.cs",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\PlayersBes.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\PlayersBes.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\PlayersBes.cs",
+              "RelativeToolTip": "RxjhServer\\PlayersBes.cs",
+              "ViewState": "AQIAAA1lAAAAAAAAAAApwBZlAAAiAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-01T15:18:03.165Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "EventHangMaClass.cs",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\EventHangMaClass.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\EventHangMaClass.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\EventHangMaClass.cs",
+              "RelativeToolTip": "RxjhServer\\EventHangMaClass.cs",
+              "ViewState": "AQIAAFsBAAAAAAAAAAAqwGsBAAANAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-16T15:20:32.951Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Listener.cs",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\Network\\Listener.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\Network\\Listener.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\Network\\Listener.cs",
+              "RelativeToolTip": "RxjhServer\\Network\\Listener.cs",
+              "ViewState": "AQIAAPkAAAAAAAAAAAAAABMBAAARAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-01T14:57:08.456Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "UserList.Designer.cs",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\UserList.Designer.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\UserList.Designer.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\UserList.Designer.cs",
+              "RelativeToolTip": "RxjhServer\\UserList.Designer.cs",
+              "ViewState": "AQIAAL4AAAAAAAAAAAAcwM0AAABSAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-09-01T17:14:45.101Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Form1.cs [Design]",
+              "DocumentMoniker": "D:\\v22-main\\v22-main 2\\RxjhServer\\Form1.cs",
+              "RelativeDocumentMoniker": "RxjhServer\\Form1.cs",
+              "ToolTip": "D:\\v22-main\\v22-main 2\\RxjhServer\\Form1.cs [Design]",
+              "RelativeToolTip": "RxjhServer\\Form1.cs [Design]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-08-10T02:53:02.784Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
