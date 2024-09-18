@@ -2412,6 +2412,7 @@ namespace RxjhServer
 				World.HonChien_ThoiGianMoCua = ((Config.IniReadValue("GameServer", "HonChien_ThoiGianMoCua").Trim().Length == 0) ? World.HonChien_ThoiGianMoCua : Config.IniReadValue("GameServer", "HonChien_ThoiGianMoCua").Trim());
 				World.HonChien_MoCua_CacNgayTrongTuan = ((Config.IniReadValue("GameServer", "HonChien_MoCua_CacNgayTrongTuan").Trim().Length == 0) ? World.HonChien_MoCua_CacNgayTrongTuan : Config.IniReadValue("GameServer", "HonChien_MoCua_CacNgayTrongTuan").Trim());
 				World.HonChien_PhatQua_TrucTiep = ((Config.IniReadValue("GameServer", "HonChien_PhatQua_TrucTiep").Trim().Length == 0) ? World.HonChien_PhatQua_TrucTiep : int.Parse(Config.IniReadValue("GameServer", "HonChien_PhatQua_TrucTiep").Trim()));
+				World.GioiHan_logAccMac = ((Config.IniReadValue("GameServer", "GioiHan_logAccMac").Trim().Length == 0) ? World.GioiHan_logAccMac : int.Parse(Config.IniReadValue("GameServer", "GioiHan_logAccMac").Trim()));
 				World.HonChien_GioiHanAccTheoPC = ((Config.IniReadValue("GameServer", "HonChien_GioiHanAccTheoPC").Trim().Length == 0) ? World.HonChien_GioiHanAccTheoPC : int.Parse(Config.IniReadValue("GameServer", "HonChien_GioiHanAccTheoPC").Trim()));
 				World.HonChien_BanDoID = ((Config.IniReadValue("GameServer", "HonChien_BanDoID").Trim().Length == 0) ? World.HonChien_BanDoID : int.Parse(Config.IniReadValue("GameServer", "HonChien_BanDoID").Trim()));
 				World.CuongHoaTren15_VatPhamID = ((Config.IniReadValue("GameServer", "CuongHoaTren15_VatPhamID").Trim().Length == 0) ? World.CuongHoaTren15_VatPhamID : int.Parse(Config.IniReadValue("GameServer", "CuongHoaTren15_VatPhamID").Trim()));
@@ -14062,6 +14063,8 @@ namespace RxjhServer
 
 		// Token: 0x04001013 RID: 4115
 		public static int HonChien_Process = 0;
+
+		public static int GioiHan_logAccMac = 2;
 
 		// Token: 0x04001014 RID: 4116
 		public static string HonChien_ThoiGianMoCua = "";

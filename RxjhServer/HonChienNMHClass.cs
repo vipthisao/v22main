@@ -35,53 +35,110 @@ namespace RxjhServer
 			}
 		}
 
-		// Token: 0x0600069D RID: 1693 RVA: 0x0004D1A4 File Offset: 0x0004B3A4
-		public void HonChienEvent_TimeWait(object sender, ElapsedEventArgs e)
-		{
-			try
-			{
-				this.time_wait_int = (int)this.time_wait.Subtract(DateTime.Now).TotalMilliseconds;
-				bool flag = DateTime.Now.Subtract(this.time_announce).TotalSeconds > 60.0 && this.announce > 0;
-				if (flag)
-				{
-					foreach (Players players in World.allConnectedChars.Values)
-					{
-						players.HeThongNhacNho("Hỗn Chiến Nam Minh Hiệu sẽ bất đầu sau [" + this.announce.ToString() + "] phút, bấm [!thamgiahonchien] để tham gia!!!", 7, "");
-						players.HeThongNhacNho("Hỗn Chiến Nam Minh Hiệu sẽ bất đầu sau [" + this.announce.ToString() + "] phút, bấm [!thamgiahonchien] để tham gia!!!", 8, "");
-						this.announce--;
-					}
-					this.time_announce = DateTime.Now;
-				}
-				bool flag2 = this.time_wait_int <= 0;
-				if (flag2)
-				{
-					this.TimeWaitHonChien.Enabled = false;
-					this.TimeWaitHonChien.Close();
-					this.TimeWaitHonChien.Dispose();
-					this.time_start = DateTime.Now.AddMinutes((double)World.HonChien_TimePlay);
-					World.HonChien_Process = 2;
-					this.TimeStartHonChien = new Timer(1000.0);
-					this.TimeStartHonChien.Elapsed += this.HonChienEvent_TimeStart;
-					this.TimeStartHonChien.Enabled = true;
-					this.TimeStartHonChien.AutoReset = true;
-					foreach (HonChienTopClass honChienTopClass in World.List_PlayerHonChien.Values)
-					{
-						honChienTopClass.HonChienPlayer.MovingRandom_HonChienNMH();
-						honChienTopClass.HonChien_Player_PkPoint = 0;
-						honChienTopClass.HonChien_Player_SafePoint = 100;
-						honChienTopClass.HonChienPlayer.CREATE_ID_TopHonChien();
-					}
-					this.time_announce = DateTime.Now;
-				}
-			}
-			catch (Exception ex)
-			{
-				Form1.WriteLine(1, "WorldBossEvent_TimeWait error：" + ((ex != null) ? ex.ToString() : null));
-			}
-		}
+        // Token: 0x0600069D RID: 1693 RVA: 0x0004D1A4 File Offset: 0x0004B3A4
+        //public void HonChienEvent_TimeWait(object sender, ElapsedEventArgs e)
+        //{
+        //	try
+        //	{
+        //		this.time_wait_int = (int)this.time_wait.Subtract(DateTime.Now).TotalMilliseconds;
+        //		bool flag = DateTime.Now.Subtract(this.time_announce).TotalSeconds > 60.0 && this.announce > 0;
+        //		if (flag)
+        //		{
+        //			foreach (Players players in World.allConnectedChars.Values)
+        //			{
+        //				players.HeThongNhacNho("Hỗn Chiến Nam Minh Hiệu sẽ bất đầu sau [" + this.announce.ToString() + "] phút, bấm [!thamgiahonchien] để tham gia!!!", 7, "");
+        //				players.HeThongNhacNho("Hỗn Chiến Nam Minh Hiệu sẽ bất đầu sau [" + this.announce.ToString() + "] phút, bấm [!thamgiahonchien] để tham gia!!!", 8, "");
+        //				this.announce--;
+        //			}
+        //			this.time_announce = DateTime.Now;
+        //		}
+        //		bool flag2 = this.time_wait_int <= 0;
+        //		if (flag2)
+        //		{
+        //			this.TimeWaitHonChien.Enabled = false;
+        //			this.TimeWaitHonChien.Close();
+        //			this.TimeWaitHonChien.Dispose();
+        //			this.time_start = DateTime.Now.AddMinutes((double)World.HonChien_TimePlay);
+        //			World.HonChien_Process = 2;
+        //			this.TimeStartHonChien = new Timer(1000.0);
+        //			this.TimeStartHonChien.Elapsed += this.HonChienEvent_TimeStart;
+        //			this.TimeStartHonChien.Enabled = true;
+        //			this.TimeStartHonChien.AutoReset = true;
+        //			foreach (HonChienTopClass honChienTopClass in World.List_PlayerHonChien.Values)
+        //			{
+        //				honChienTopClass.HonChienPlayer.MovingRandom_HonChienNMH();
+        //				honChienTopClass.HonChien_Player_PkPoint = 0;
+        //				honChienTopClass.HonChien_Player_SafePoint = 100;
+        //				honChienTopClass.HonChienPlayer.CREATE_ID_TopHonChien();
+        //			}
+        //			this.time_announce = DateTime.Now;
+        //		}
+        //	}
+        //	catch (Exception ex)
+        //	{
+        //		Form1.WriteLine(1, "WorldBossEvent_TimeWait error：" + ((ex != null) ? ex.ToString() : null));
+        //	}
+        //}
+        public void HonChienEvent_TimeWait(object sender, ElapsedEventArgs e)
+        {
+            try
+            {
+                this.time_wait_int = (int)this.time_wait.Subtract(DateTime.Now).TotalMilliseconds;
 
-		// Token: 0x0600069E RID: 1694 RVA: 0x0004D42C File Offset: 0x0004B62C
-		public void HonChienEvent_TimeStart(object sender, ElapsedEventArgs e)
+                // Kiểm tra nếu đã qua 60 giây và giá trị announce > 0 trước khi giảm
+                bool flag = DateTime.Now.Subtract(this.time_announce).TotalSeconds > 60.0 && this.announce > 0;
+                if (flag)
+                {
+                    foreach (Players players in World.allConnectedChars.Values)
+                    {
+                        players.HeThongNhacNho("Hỗn Chiến Nam Minh Hiệu sẽ bắt đầu sau [" + this.announce.ToString() + "] phút, bấm [!thamgiahonchien] để tham gia!!!", 7, "");
+                        players.HeThongNhacNho("Hỗn Chiến Nam Minh Hiệu sẽ bắt đầu sau [" + this.announce.ToString() + "] phút, bấm [!thamgiahonchien] để tham gia!!!", 8, "");
+                    }
+
+                    // Đảm bảo announce không giảm xuống giá trị âm
+                    if (this.announce > 0)
+                    {
+                        this.announce--;
+                    }
+
+                    this.time_announce = DateTime.Now;
+                }
+
+                // Kiểm tra nếu thời gian chờ đã kết thúc
+                bool flag2 = this.time_wait_int <= 0;
+                if (flag2)
+                {
+                    this.TimeWaitHonChien.Enabled = false;
+                    this.TimeWaitHonChien.Close();
+                    this.TimeWaitHonChien.Dispose();
+
+                    this.time_start = DateTime.Now.AddMinutes((double)World.HonChien_TimePlay);
+                    World.HonChien_Process = 2;
+
+                    this.TimeStartHonChien = new Timer(1000.0);
+                    this.TimeStartHonChien.Elapsed += this.HonChienEvent_TimeStart;
+                    this.TimeStartHonChien.Enabled = true;
+                    this.TimeStartHonChien.AutoReset = true;
+
+                    foreach (HonChienTopClass honChienTopClass in World.List_PlayerHonChien.Values)
+                    {
+                        honChienTopClass.HonChienPlayer.MovingRandom_HonChienNMH();
+                        honChienTopClass.HonChien_Player_PkPoint = 0;
+                        honChienTopClass.HonChien_Player_SafePoint = 100;
+                        honChienTopClass.HonChienPlayer.CREATE_ID_TopHonChien();
+                    }
+
+                    this.time_announce = DateTime.Now;
+                }
+            }
+            catch (Exception ex)
+            {
+                Form1.WriteLine(1, "WorldBossEvent_TimeWait error：" + (ex != null ? ex.ToString() : "Unknown error"));
+            }
+        }
+
+        // Token: 0x0600069E RID: 1694 RVA: 0x0004D42C File Offset: 0x0004B62C
+        public void HonChienEvent_TimeStart(object sender, ElapsedEventArgs e)
 		{
 			try
 			{
