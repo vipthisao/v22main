@@ -298,14 +298,14 @@ namespace RxjhServer
                     this.RecoveryTimeCounter.Dispose();
                     this.RecoveryTimeCounter = null;
                 }
-                
+
             }
             catch (Exception ex)
             {
                 Form1.WriteLine(1, "User SoLieu release_Dispose()error[" + ex.Message + "]");
             }
         }
-        
+
         // Token: 0x060009FA RID: 2554 RVA: 0x0006A70C File Offset: 0x0006890C
         private void Dispose(bool disposing)
         {
@@ -323,13 +323,15 @@ namespace RxjhServer
             {
                 World.allConnectedChars.Add(base.CharacterFullServerID, this);
                 Form1.WriteLine(3, $"Đăng nhập nhân vật [{base.Userid}]-[{base.UserName}]");
+                CheckAllDuplicateUserMacs();
                 this.CheckToaDo.Elapsed += this.MoveAll;
                 this.CheckToaDo.AutoReset = true;
                 this.CheckToaDo.Start();
                 RxjhClass.LoginRecord(base.Userid, base.UserName, base.Client.ToString(), "Login");
                 this.PhaiChang_NhanVatDaDangNhap = true;
+               
                 return true;
-                CheckAllDuplicateUserMacs();
+                
             }
             catch (Exception ex)
             {
@@ -466,7 +468,7 @@ namespace RxjhServer
                     World.DeleteAccountInfoFromDatabase(base.Userid);
                 }
             }
-            
+
             catch (Exception ex)
             {
                 World.allConnectedChars.Remove(base.CharacterFullServerID);
@@ -475,7 +477,7 @@ namespace RxjhServer
         }
         public void CheckAllDuplicateUserMacs()
         {
-            int allowedDuplicates = 2; // Đặt giá trị allowedDuplicates là 2
+            int allowedDuplicates = World.GioiHan_logAccMac; // Đặt giá trị allowedDuplicates là 2
             try
             {
                 // Truy vấn để lấy tất cả các địa chỉ MAC duy nhất trong bảng
@@ -493,14 +495,21 @@ namespace RxjhServer
                 Form1.WriteLine(1, "CheckAllDuplicateUserMacs() 出错 " + ex.Message);
             }
         }
-
         public void CheckAndHandleDuplicateUserMac(string userMac, int allowedDuplicates)
         {
             try
             {
-                // Truy vấn để đếm số lượng UserMac trùng lặp
-                DataTable dt = DBA.GetDBToDataTable(string.Format(
-                    "SELECT COUNT(*) FROM TBL_UserLimited WHERE UserMac='{0}'", userMac), "rxjhaccount");
+                // Xác thực đầu vào để tránh SQL Injection
+                if (string.IsNullOrEmpty(userMac) || userMac.Contains("'"))
+                {
+                    Form1.WriteLine(1, "UserMac không hợp lệ.");
+                    return;
+                }
+
+                // Sử dụng truy vấn trực tiếp với chuỗi đã được xác thực
+                DataTable dt = DBA.GetDBToDataTable(
+                    $"SELECT COUNT(*) FROM TBL_UserLimited WHERE UserMac='{userMac}'",
+                    "rxjhaccount");
 
                 // Kiểm tra kết quả của truy vấn
                 if (dt.Rows.Count > 0)
@@ -508,25 +517,40 @@ namespace RxjhServer
                     // Lưu số lượng trùng lặp vào biến
                     int duplicateCount = Convert.ToInt32(dt.Rows[0][0]);
 
-                    if (duplicateCount > allowedDuplicates) // Nếu số lượng UserMac trùng lặp vượt quá 2
+                    if (duplicateCount > allowedDuplicates)
                     {
                         // Lấy tất cả các kết nối với UserMac đó
                         var connections = GetConnectionsByMac(userMac);
 
-                        // Ngắt bớt kết nối để chỉ còn lại 2 kết nối
+                        // Ngắt bớt kết nối để chỉ còn lại số kết nối cho phép
                         int connectionsToDisconnect = duplicateCount - allowedDuplicates;
 
                         for (int i = 0; i < connectionsToDisconnect; i++)
                         {
                             var playerToDisconnect = connections[i];
-                            bool flag1990 = true; // Đặt giá trị flag1990 tùy theo logic của bạn
-                            if (flag1990)
+                            if (playerToDisconnect != null) // Kiểm tra null để tránh lỗi
                             {
-                                playerToDisconnect.Client.Dispose();
-                                Form1.WriteLine(100, string.Concat(new string[] { "Disconnected![", playerToDisconnect.Userid, "]-[", playerToDisconnect.UserName, "][Mã dis 1990]" }));
-                                logo.logdis(string.Concat(new string[] { "Disconnected![", playerToDisconnect.Userid, "]-[", playerToDisconnect.UserName, "][Mã dis 1990]" }));
-                                playerToDisconnect.Logout();
-                                playerToDisconnect.Dispose();
+                                //NetState netState;
+                                //bool flag48 = !World.list.TryGetValue(playerToDisconnect.Client.WorldId, out netState);
+                                //Form1.WriteLine(1, $"Attempting to disconnect User: {playerToDisconnect.Userid}, flag48: {flag48}");
+                                //if (flag48)
+                                //{
+                                //    playerToDisconnect.Client.Dispose();
+                                //    Form1.WriteLine(100, $"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 48]");
+                                //    logo.logdis($"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 48]");
+                                //    playerToDisconnect.Logout();
+                                //    playerToDisconnect.Dispose();
+                                //}
+                                if (playerToDisconnect != null)
+                                {
+                                    Form1.WriteLine(1, $"Attempting to disconnect User: {playerToDisconnect.Userid}");
+                                    playerToDisconnect.Client.Dispose();
+                                    Form1.WriteLine(100, $"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 1990]");
+                                    logo.logdis($"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 1990]");
+                                    playerToDisconnect.Logout();
+                                    playerToDisconnect.Dispose();
+                                }
+                                Form1.WriteLine(100, $"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 1990]");
                             }
                         }
                     }
@@ -546,12 +570,80 @@ namespace RxjhServer
             }
         }
 
+
+
+
+
+        //public void CheckAndHandleDuplicateUserMac(string userMac, int allowedDuplicates)
+        //{
+        //    try
+        //    {
+        //        // Truy vấn để đếm số lượng UserMac trùng lặp
+        //        DataTable dt = DBA.GetDBToDataTable(string.Format(
+        //            "SELECT COUNT(*) FROM TBL_UserLimited WHERE UserMac='{0}'", userMac), "rxjhaccount");
+
+        //        // Kiểm tra kết quả của truy vấn
+        //        if (dt.Rows.Count > 0)
+        //        {
+        //            // Lưu số lượng trùng lặp vào biến
+        //            int duplicateCount = Convert.ToInt32(dt.Rows[0][0]);
+
+        //            if (duplicateCount > allowedDuplicates) // Nếu số lượng UserMac trùng lặp vượt quá 2
+        //            {
+        //                // Lấy tất cả các kết nối với UserMac đó
+        //                var connections = GetConnectionsByMac(userMac);
+
+        //                // Ngắt bớt kết nối để chỉ còn lại 2 kết nối
+        //                int connectionsToDisconnect = duplicateCount - allowedDuplicates;
+
+        //                for (int i = 0; i < connectionsToDisconnect; i++)
+        //                {
+        //                    NetState netState;
+        //                    bool flag48 = !World.list.TryGetValue(base.Client.WorldId, out netState);
+        //                    if (flag48)
+        //                    {
+        //                        base.Client.Dispose();
+        //                        Form1.WriteLine(100, string.Concat(new string[] { "Disconnected![", base.Userid, "]-[", base.UserName, "][Mã dis 1990]" }));
+        //                        logo.logdis(string.Concat(new string[] { "Disconnected![", base.Userid, "]-[", base.UserName, "][Mã dis 1990]" }));
+        //                        this.Logout();
+        //                        this.Dispose();
+        //                    }
+        //                    //var playerToDisconnect = connections[i];
+        //                    //bool flag1990 = true; // Đặt giá trị flag1990 tùy theo logic của bạn
+        //                    //if (flag1990)
+        //                    //{
+        //                    //    playerToDisconnect.Client.Dispose();
+        //                    //    Form1.WriteLine(100, string.Concat(new string[] { "Disconnected![", playerToDisconnect.Userid, "]-[", playerToDisconnect.UserName, "][Mã dis 1990]" }));
+        //                    //    logo.logdis(string.Concat(new string[] { "Disconnected![", playerToDisconnect.Userid, "]-[", playerToDisconnect.UserName, "][Mã dis 1990]" }));
+        //                    //    playerToDisconnect.Logout();
+        //                    //    playerToDisconnect.Dispose();
+        //                    //}
+        //                }
+        //            }
+        //            else
+        //            {
+        //                Form1.WriteLine(1, $"UserMac {userMac} trùng lặp {duplicateCount} lần, nhưng chưa vượt quá giới hạn cho phép.");
+        //            }
+        //        }
+        //        else
+        //        {
+        //            Form1.WriteLine(1, $"Không tìm thấy UserMac {userMac} trong cơ sở dữ liệu.");
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Form1.WriteLine(1, "CheckAndHandleDuplicateUserMac() 出错 " + ex.Message);
+        //    }
+        //}
+
         // Giả định phương thức này trả về tất cả các kết nối với UserMac cụ thể
         private List<Players> GetConnectionsByMac(string userMac)
         {
-            // Lấy tất cả các kết nối có cùng UserMac từ hệ thống
-            return World.allConnectedChars.Values.Where(c => c.UserMac == userMac).ToList();
+            var connections = World.allConnectedChars.Values.Where(c => c.UserMac == userMac).ToList();
+            Form1.WriteLine(1, $"Found {connections.Count} connections for UserMac: {userMac}");
+            return connections;
         }
+
 
 
 
@@ -104341,7 +104433,7 @@ namespace RxjhServer
                 Form1.WriteLine(1, string.Concat(new object[] { "RaSoatSauGiaoDichThanhCong Error [", num, "] : ", ex }));
             }
         }
- 
+
         // Token: 0x06000C22 RID: 3106 RVA: 0x00161A94 File Offset: 0x0015FC94
         public void DoiSoat_CuaHangNguoiChoi(long itemseri, long itemid, int itemsl, long price, int slmua)
         {
