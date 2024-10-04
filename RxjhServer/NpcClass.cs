@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Timers;
 using RxjhServer.DbClss;
 using RxjhServer.HelperTools;
@@ -3163,118 +3164,280 @@ namespace RxjhServer
 			}
 		}
 
-		// Token: 0x06000907 RID: 2311 RVA: 0x0005E13C File Offset: 0x0005C33C
-		public void DoiMoi_NPC_HoiSinhSoLieu()
-		{
-			int num = 0;
-			try
-			{
-				if (this.TuDongHoiSinh != null)
-				{
-					this.NPCDeath = false;
-					num = 1;
-					this.Rxjh_HP = this.Max_Rxjh_HP;
-					num = 2;
-					bool flag = this._FLD_PID != 15349 && this._FLD_PID != 15350;
-					if (flag)
-					{
-						num = 3;
-						bool flag2 = this._FLD_PID != 15121 && this._FLD_PID != 15122;
-						if (flag2)
-						{
-							num = 4;
-							Random random = new Random();
-							num = 5;
-							int num2 = new Random(World.GetRandomSeed()).Next(0, 5);
-							num = 6;
-							double num3 = random.NextDouble() * 50.0;
-							num = 7;
-							double num4 = random.NextDouble() * 50.0;
-							num = 8;
-							bool flag3 = num2 == 0;
-							if (flag3)
-							{
-								num = 9;
-								this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
-								num = 10;
-								this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
-							}
-							else
-							{
-								bool flag4 = num2 == 1;
-								if (flag4)
-								{
-									num = 11;
-									this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
-									num = 12;
-									this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
-								}
-								else
-								{
-									bool flag5 = num2 == 2;
-									if (flag5)
-									{
-										num = 13;
-										this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
-										num = 14;
-										this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
-									}
-									else
-									{
-										num = 15;
-										this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
-										num = 16;
-										this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
-									}
-								}
-							}
-						}
-						else
-						{
-							num = 17;
-							this.Rxjh_X = this.Rxjh_cs_X;
-							num = 18;
-							this.Rxjh_Y = this.Rxjh_cs_Y;
-						}
-					}
-					else
-					{
-						num = 19;
-						this.Rxjh_X = this.Rxjh_cs_X;
-						num = 20;
-						this.Rxjh_Y = this.Rxjh_cs_Y;
-					}
-					num = 21;
-					this.Rxjh_Z = this.Rxjh_cs_Z;
-					num = 22;
-					using (SendingClass sendingClass = new SendingClass())
-					{
-						num = 23;
-						sendingClass.Write4(1);
-						sendingClass.Write4(this.FLD_INDEX);
-						sendingClass.Write4(this.FLD_INDEX);
-						sendingClass.Write2(this.FLD_PID);
-						sendingClass.Write2(1);
-						sendingClass.Write4(this.Rxjh_HP);
-						sendingClass.Write4(this.Max_Rxjh_HP);
-						sendingClass.Write(this.Rxjh_X);
-						sendingClass.Write(this.Rxjh_Z);
-						sendingClass.Write(this.Rxjh_Y);
-						sendingClass.Write4(0);
-						sendingClass.Write(this.FLD_FACE1);
-						sendingClass.Write(this.FLD_FACE2);
-						sendingClass.Write(this.Rxjh_X);
-						sendingClass.Write(this.Rxjh_Z);
-						sendingClass.Write(this.Rxjh_Y);
-						sendingClass.Write4(0);
-						sendingClass.Write4(0);
-						sendingClass.Write4(12);
-						sendingClass.Write4(0);
-						sendingClass.Write4(0);
-						sendingClass.Write4(uint.MaxValue);
-						this.SendCurrentRangeBroadcastData(sendingClass, 31488, this.FLD_INDEX);
-					}
-                    num = 24;
+        // Token: 0x06000907 RID: 2311 RVA: 0x0005E13C File Offset: 0x0005C33C
+        //public void DoiMoi_NPC_HoiSinhSoLieu()
+        //{
+        //	int num = 0;
+        //	try
+        //	{
+        //		if (this.TuDongHoiSinh != null)
+        //		{
+        //			this.NPCDeath = false;
+        //			num = 1;
+        //			this.Rxjh_HP = this.Max_Rxjh_HP;
+        //			num = 2;
+        //			bool flag = this._FLD_PID != 15349 && this._FLD_PID != 15350;
+        //			if (flag)
+        //			{
+        //				num = 3;
+        //				bool flag2 = this._FLD_PID != 15121 && this._FLD_PID != 15122;
+        //				if (flag2)
+        //				{
+        //					num = 4;
+        //					Random random = new Random();
+        //					num = 5;
+        //					int num2 = new Random(World.GetRandomSeed()).Next(0, 5);
+        //					num = 6;
+        //					double num3 = random.NextDouble() * 50.0;
+        //					num = 7;
+        //					double num4 = random.NextDouble() * 50.0;
+        //					num = 8;
+        //					bool flag3 = num2 == 0;
+        //					if (flag3)
+        //					{
+        //						num = 9;
+        //						this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
+        //						num = 10;
+        //						this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
+        //					}
+        //					else
+        //					{
+        //						bool flag4 = num2 == 1;
+        //						if (flag4)
+        //						{
+        //							num = 11;
+        //							this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
+        //							num = 12;
+        //							this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
+        //						}
+        //						else
+        //						{
+        //							bool flag5 = num2 == 2;
+        //							if (flag5)
+        //							{
+        //								num = 13;
+        //								this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
+        //								num = 14;
+        //								this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
+        //							}
+        //							else
+        //							{
+        //								num = 15;
+        //								this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
+        //								num = 16;
+        //								this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
+        //							}
+        //						}
+        //					}
+        //				}
+        //				else
+        //				{
+        //					num = 17;
+        //					this.Rxjh_X = this.Rxjh_cs_X;
+        //					num = 18;
+        //					this.Rxjh_Y = this.Rxjh_cs_Y;
+        //				}
+        //			}
+        //			else
+        //			{
+        //				num = 19;
+        //				this.Rxjh_X = this.Rxjh_cs_X;
+        //				num = 20;
+        //				this.Rxjh_Y = this.Rxjh_cs_Y;
+        //			}
+        //			num = 21;
+        //			this.Rxjh_Z = this.Rxjh_cs_Z;
+        //			num = 22;
+        //			using (SendingClass sendingClass = new SendingClass())
+        //			{
+        //				num = 23;
+        //				sendingClass.Write4(1);
+        //				sendingClass.Write4(this.FLD_INDEX);
+        //				sendingClass.Write4(this.FLD_INDEX);
+        //				sendingClass.Write2(this.FLD_PID);
+        //				sendingClass.Write2(1);
+        //				sendingClass.Write4(this.Rxjh_HP);
+        //				sendingClass.Write4(this.Max_Rxjh_HP);
+        //				sendingClass.Write(this.Rxjh_X);
+        //				sendingClass.Write(this.Rxjh_Z);
+        //				sendingClass.Write(this.Rxjh_Y);
+        //				sendingClass.Write4(0);
+        //				sendingClass.Write(this.FLD_FACE1);
+        //				sendingClass.Write(this.FLD_FACE2);
+        //				sendingClass.Write(this.Rxjh_X);
+        //				sendingClass.Write(this.Rxjh_Z);
+        //				sendingClass.Write(this.Rxjh_Y);
+        //				sendingClass.Write4(0);
+        //				sendingClass.Write4(0);
+        //				sendingClass.Write4(12);
+        //				sendingClass.Write4(0);
+        //				sendingClass.Write4(0);
+        //				sendingClass.Write4(uint.MaxValue);
+        //				this.SendCurrentRangeBroadcastData(sendingClass, 31488, this.FLD_INDEX);
+        //			}
+        //			num = 24;
+        //			if (this.TuDongHoiSinh != null)
+        //			{
+        //				this.TuDongHoiSinh.Enabled = false;
+        //				this.TuDongHoiSinh.Close();
+        //				this.TuDongHoiSinh.Dispose();
+        //				this.TuDongHoiSinh = null;
+        //			}
+        //		}
+        //	}
+        //	catch (Exception ex)
+        //	{
+        //		// Log the error message before checking null
+        //		Form1.WriteLine(1, string.Concat(new object[] { "DoiMoi_NPC_HoiSinhSoLieu   error", this.FLD_PID, "|", this.Name, "|iErr: ", num, "|Message: ", ex.Message }));
+
+        //		// Check for null before calling Close() and Dispose()
+        //		if (this.TuDongHoiSinh != null)
+        //		{
+        //			this.TuDongHoiSinh.Close();
+        //			this.TuDongHoiSinh.Dispose();
+        //			this.TuDongHoiSinh = null;
+        //		}
+        //	}
+        //	finally
+        //	{
+
+        //		// Check for null before calling Close() and Dispose() in finally block
+        //		if (this.TuDongHoiSinh != null)
+        //		{
+        //			this.TuDongHoiSinh.Close();
+        //			this.TuDongHoiSinh.Dispose();
+        //			this.TuDongHoiSinh = null;
+        //		}
+        //	}
+        //}
+
+        //Token: 0x06000908 RID: 2312 RVA: 0x0005E5CC File Offset: 0x0005C7CC
+
+        //private void LamMoi_NPCDeathSoLieu(Players Playe)
+        //{
+        //	using (SendingClass sendingClass = new SendingClass())
+        //	{
+        //		bool flag = Playe.Client != null;
+        //		if (flag)
+        //		{
+        //			Playe.Client.SendPak(sendingClass, 34816, this.FLD_INDEX);
+        //		}
+        //	}
+        //}
+        public void DoiMoi_NPC_HoiSinhSoLieu()
+        {
+            int num = 0;
+            try
+            {
+                if (this.TuDongHoiSinh != null)
+                {
+                    this.NPCDeath = false;
+                    num = 1;
+                    this.Rxjh_HP = this.Max_Rxjh_HP;
+                    num = 2;
+
+                    bool flag = this._FLD_PID != 15349 && this._FLD_PID != 15350;
+                    if (flag)
+                    {
+                        num = 3;
+                        bool flag2 = this._FLD_PID != 15121 && this._FLD_PID != 15122;
+                        if (flag2)
+                        {
+                            num = 4;
+                            Random random = new Random();
+                            num = 5;
+                            int num2 = new Random(World.GetRandomSeed()).Next(0, 5);
+                            num = 6;
+                            double num3 = random.NextDouble() * 50.0;
+                            double num4 = random.NextDouble() * 50.0;
+                            num = 7;
+                            bool flag3 = num2 == 0;
+                            if (flag3)
+                            {
+                                num = 8;
+                                this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
+                                num = 9;
+                                this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
+                            }
+                            else
+                            {
+                                bool flag4 = num2 == 1;
+                                if (flag4)
+                                {
+                                    num = 10;
+                                    this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
+                                    num = 11;
+                                    this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
+                                }
+                                else
+                                {
+                                    bool flag5 = num2 == 2;
+                                    if (flag5)
+                                    {
+                                        num = 12;
+                                        this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
+                                        num = 13;
+                                        this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
+                                    }
+                                    else
+                                    {
+                                        num = 14;
+                                        this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
+                                        num = 15;
+                                        this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
+                                    }
+                                }
+                            }
+                        }
+                        else
+                        {
+                            num = 16;
+                            this.Rxjh_X = this.Rxjh_cs_X;
+                            num = 17;
+                            this.Rxjh_Y = this.Rxjh_cs_Y;
+                        }
+                    }
+                    else
+                    {
+                        num = 18;
+                        this.Rxjh_X = this.Rxjh_cs_X;
+                        num = 19;
+                        this.Rxjh_Y = this.Rxjh_cs_Y;
+                    }
+
+                    num = 20;
+                    this.Rxjh_Z = this.Rxjh_cs_Z;
+
+                    using (SendingClass sendingClass = new SendingClass())
+                    {
+                        num = 21;
+                        sendingClass.Write4(1);
+                        sendingClass.Write4(this.FLD_INDEX);
+                        sendingClass.Write4(this.FLD_INDEX);
+                        sendingClass.Write2(this.FLD_PID);
+                        sendingClass.Write2(1);
+                        sendingClass.Write4(this.Rxjh_HP);
+                        sendingClass.Write4(this.Max_Rxjh_HP);
+                        sendingClass.Write(this.Rxjh_X);
+                        sendingClass.Write(this.Rxjh_Z);
+                        sendingClass.Write(this.Rxjh_Y);
+                        sendingClass.Write4(0);
+                        sendingClass.Write(this.FLD_FACE1);
+                        sendingClass.Write(this.FLD_FACE2);
+                        sendingClass.Write(this.Rxjh_X);
+                        sendingClass.Write(this.Rxjh_Z);
+                        sendingClass.Write(this.Rxjh_Y);
+                        sendingClass.Write4(0);
+                        sendingClass.Write4(0);
+                        sendingClass.Write4(12);
+                        sendingClass.Write4(0);
+                        sendingClass.Write4(0);
+                        sendingClass.Write4(uint.MaxValue);
+
+                        this.SendCurrentRangeBroadcastData(sendingClass, 31488, this.FLD_INDEX);
+                    }
+
+                    num = 22;
                     if (this.TuDongHoiSinh != null)
                     {
                         this.TuDongHoiSinh.Enabled = false;
@@ -3283,13 +3446,12 @@ namespace RxjhServer
                         this.TuDongHoiSinh = null;
                     }
                 }
-			}
-			catch (Exception ex)
-			{
-                // Log the error message before checking null
-                Form1.WriteLine(1, string.Concat(new object[] { "DoiMoi_NPC_HoiSinhSoLieu   error", this.FLD_PID, "|", this.Name, "|iErr: ", num, "|Message: ", ex.Message }));
+            }
+            catch (Exception ex)
+            {
+                // Ghi log lỗi với thông tin chi tiết
+                Form1.WriteLine(1, $"DoiMoi_NPC_HoiSinhSoLieu error: PID={this.FLD_PID} | Name={this.Name} | iErr={num} | Message={ex.Message}");
 
-                // Check for null before calling Close() and Dispose()
                 if (this.TuDongHoiSinh != null)
                 {
                     this.TuDongHoiSinh.Close();
@@ -3297,10 +3459,9 @@ namespace RxjhServer
                     this.TuDongHoiSinh = null;
                 }
             }
+			
 			finally
-			{
-
-                // Check for null before calling Close() and Dispose() in finally block
+            {
                 if (this.TuDongHoiSinh != null)
                 {
                     this.TuDongHoiSinh.Close();
@@ -3308,23 +3469,194 @@ namespace RxjhServer
                     this.TuDongHoiSinh = null;
                 }
             }
-		}
+        }
+        //public void DoiMoi_NPC_HoiSinhSoLieu()
+        //{
+        //    int num = 0;
+        //    try
+        //    {
+        //        if (this.TuDongHoiSinh != null)
+        //        {
+        //            // Đặt trạng thái hồi sinh
+        //            this.NPCDeath = false;
+        //            num = 1;
+        //            this.Rxjh_HP = this.Max_Rxjh_HP;
+        //            num = 2;
 
-		// Token: 0x06000908 RID: 2312 RVA: 0x0005E5CC File Offset: 0x0005C7CC
-		private void LamMoi_NPCDeathSoLieu(Players Playe)
-		{
-			using (SendingClass sendingClass = new SendingClass())
-			{
-				bool flag = Playe.Client != null;
-				if (flag)
-				{
-					Playe.Client.SendPak(sendingClass, 34816, this.FLD_INDEX);
-				}
-			}
-		}
+        //            // Ghi log thông tin trước khi hồi sinh NPC
+        //            Form1.WriteLine(1, $"Hồi sinh NPC: {this.Name} với HP: {this.Rxjh_HP} | PID: {this._FLD_PID}");
 
-		// Token: 0x06000909 RID: 2313 RVA: 0x0005E628 File Offset: 0x0005C828
-		public void QuangBa_NPCDeathSoLieu()
+        //            bool flag = this._FLD_PID != 15349 && this._FLD_PID != 15350;
+        //            if (flag)
+        //            {
+        //                num = 3;
+        //                bool flag2 = this._FLD_PID != 15121 && this._FLD_PID != 15122;
+        //                if (flag2)
+        //                {
+        //                    num = 4;
+        //                    Random random = new Random();
+        //                    num = 5;
+        //                    int num2 = new Random(World.GetRandomSeed()).Next(0, 5);
+        //                    num = 6;
+        //                    double num3 = random.NextDouble() * 50.0;
+        //                    double num4 = random.NextDouble() * 50.0;
+        //                    num = 7;
+        //                    bool flag3 = num2 == 0;
+        //                    if (flag3)
+        //                    {
+        //                        num = 8;
+        //                        this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
+        //                        num = 9;
+        //                        this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
+        //                        Form1.WriteLine(1, $"Resurrect NPC {this.Name} tại X: {this.Rxjh_X}, Y: {this.Rxjh_Y}, Z: {this.Rxjh_Z}");
+        //                    }
+        //                    else
+        //                    {
+        //                        bool flag4 = num2 == 1;
+        //                        if (flag4)
+        //                        {
+        //                            num = 10;
+        //                            this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
+        //                            num = 11;
+        //                            this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
+        //                            Form1.WriteLine(1, $"Resurrect NPC {this.Name} tại X: {this.Rxjh_X}, Y: {this.Rxjh_Y}, Z: {this.Rxjh_Z}");
+        //                        }
+        //                        else
+        //                        {
+        //                            bool flag5 = num2 == 2;
+        //                            if (flag5)
+        //                            {
+        //                                num = 12;
+        //                                this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
+        //                                num = 13;
+        //                                this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
+        //                                Form1.WriteLine(1, $"Resurrect NPC {this.Name} tại X: {this.Rxjh_X}, Y: {this.Rxjh_Y}, Z: {this.Rxjh_Z}");
+        //                            }
+        //                            else
+        //                            {
+        //                                num = 14;
+        //                                this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
+        //                                num = 15;
+        //                                this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
+        //                                Form1.WriteLine(1, $"Resurrect NPC {this.Name} tại X: {this.Rxjh_X}, Y: {this.Rxjh_Y}, Z: {this.Rxjh_Z}");
+        //                            }
+        //                        }
+        //                    }
+        //                }
+        //                else
+        //                {
+        //                    num = 16;
+        //                    this.Rxjh_X = this.Rxjh_cs_X;
+        //                    num = 17;
+        //                    this.Rxjh_Y = this.Rxjh_cs_Y;
+        //                    Form1.WriteLine(1, $"Resurrect NPC {this.Name} tại X: {this.Rxjh_X}, Y: {this.Rxjh_Y}, Z: {this.Rxjh_Z}");
+        //                }
+        //            }
+        //            else
+        //            {
+        //                num = 18;
+        //                this.Rxjh_X = this.Rxjh_cs_X;
+        //                num = 19;
+        //                this.Rxjh_Y = this.Rxjh_cs_Y;
+        //                Form1.WriteLine(1, $"Resurrect NPC {this.Name} tại X: {this.Rxjh_X}, Y: {this.Rxjh_Y}, Z: {this.Rxjh_Z}");
+        //            }
+
+        //            num = 20;
+        //            this.Rxjh_Z = this.Rxjh_cs_Z;
+
+        //            // Gửi dữ liệu hồi sinh NPC tới client
+        //            using (SendingClass sendingClass = new SendingClass())
+        //            {
+        //                num = 21;
+        //                sendingClass.Write4(1); // Action ID? (ví dụ: Hồi sinh)
+        //                sendingClass.Write4(this.FLD_INDEX); // NPC Index
+        //                sendingClass.Write4(this.FLD_INDEX); // NPC Index lần nữa? (Xác nhận)
+        //                sendingClass.Write2(this.FLD_PID); // NPC PID
+        //                sendingClass.Write2(1); // Status flag (ví dụ: Alive)
+        //                sendingClass.Write4(this.Rxjh_HP); // Current HP
+        //                sendingClass.Write4(this.Max_Rxjh_HP); // Max HP
+        //                sendingClass.Write(this.Rxjh_X); // X Position
+        //                sendingClass.Write(this.Rxjh_Z); // Z Position
+        //                sendingClass.Write(this.Rxjh_Y); // Y Position
+        //                sendingClass.Write4(0); // Some unknown data
+        //                sendingClass.Write(this.FLD_FACE1); // Face attribute
+        //                sendingClass.Write(this.FLD_FACE2); // Face attribute
+        //                sendingClass.Write(this.Rxjh_X); // X Position again
+        //                sendingClass.Write(this.Rxjh_Z); // Z Position again
+        //                sendingClass.Write(this.Rxjh_Y); // Y Position again
+        //                sendingClass.Write4(0); // Some unknown data
+        //                sendingClass.Write4(0); // Some unknown data
+        //                sendingClass.Write4(12); // Some unknown data
+        //                sendingClass.Write4(0); // Some unknown data
+        //                sendingClass.Write4(0); // Some unknown data
+        //                sendingClass.Write4(uint.MaxValue); // Some unknown data
+
+        //                // Ghi log trước khi gửi dữ liệu
+        //                Form1.WriteLine(1, $"Gửi dữ liệu hồi sinh NPC {this.Name} | PID: {this.FLD_PID} | X: {this.Rxjh_X}, Y: {this.Rxjh_Y}, Z: {this.Rxjh_Z}");
+
+        //                // Gửi dữ liệu tới client
+        //                this.SendCurrentRangeBroadcastData(sendingClass, 31488, this.FLD_INDEX);
+        //            }
+
+        //            num = 22;
+        //            // Giải phóng bộ đếm hồi sinh
+        //            if (this.TuDongHoiSinh != null)
+        //            {
+        //                this.TuDongHoiSinh.Enabled = false;
+        //                this.TuDongHoiSinh.Close();
+        //                this.TuDongHoiSinh.Dispose();
+        //                this.TuDongHoiSinh = null;
+        //                Form1.WriteLine(1, $"Giải phóng TuDongHoiSinh cho NPC {this.Name} | PID: {this.FLD_PID}");
+        //            }
+
+        //            // Thêm NPC vào danh sách hoạt động nếu cần thiết (nếu có logic)
+        //            // Ví dụ:
+        //            // World.ActiveNPCs.Add(this.FLD_PID, this);
+        //            Form1.WriteLine(1, $"Resurrect NPC {this.Name} thành công.");
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        // Ghi log lỗi với thông tin chi tiết
+        //        Form1.WriteLine(1, $"DoiMoi_NPC_HoiSinhSoLieu error: PID={this.FLD_PID} | Name={this.Name} | iErr={num} | Message={ex.Message}");
+
+        //        // Kiểm tra và giải phóng bộ đếm hồi sinh nếu có
+        //        if (this.TuDongHoiSinh != null)
+        //        {
+        //            this.TuDongHoiSinh.Close();
+        //            this.TuDongHoiSinh.Dispose();
+        //            this.TuDongHoiSinh = null;
+        //            Form1.WriteLine(1, $"Giải phóng TuDongHoiSinh sau khi lỗi cho NPC {this.Name} | PID: {this.FLD_PID}");
+        //        }
+        //    }
+        //    finally
+        //    {
+        //        // Đảm bảo bộ đếm hồi sinh được giải phóng trong khối finally
+        //        if (this.TuDongHoiSinh != null)
+        //        {
+        //            this.TuDongHoiSinh.Close();
+        //            this.TuDongHoiSinh.Dispose();
+        //            this.TuDongHoiSinh = null;
+        //            Form1.WriteLine(1, $"Giải phóng TuDongHoiSinh trong finally cho NPC {this.Name} | PID: {this.FLD_PID}");
+        //        }
+        //    }
+        //}
+
+
+        // Token: 0x06000908 RID: 2312 RVA: 0x0005E5CC File Offset: 0x0005C7CC
+        private void LamMoi_NPCDeathSoLieu(Players Playe)
+        {
+            using (SendingClass sendingClass = new SendingClass())
+            {
+                bool flag = Playe.Client != null;
+                if (flag)
+                {
+                    Playe.Client.SendPak(sendingClass, 34816, this.FLD_INDEX);
+                }
+            }
+        }
+        // Token: 0x06000909 RID: 2313 RVA: 0x0005E628 File Offset: 0x0005C828
+        public void QuangBa_NPCDeathSoLieu()
 		{
 			using (SendingClass sendingClass = new SendingClass())
 			{
@@ -3332,8 +3664,8 @@ namespace RxjhServer
 			}
 		}
 
-		// Token: 0x0600090A RID: 2314 RVA: 0x0005E670 File Offset: 0x0005C870
-		public void GuiDi_DiDongSoLieu(float X, float Y, int sl, int DiDong_PhuongThuc)
+        // Token: 0x0600090A RID: 2314 RVA: 0x0005E670 File Offset: 0x0005C870
+        public void GuiDi_DiDongSoLieu(float X, float Y, int sl, int DiDong_PhuongThuc)
 		{
 			try
 			{
@@ -3539,184 +3871,410 @@ namespace RxjhServer
 			}
 		}
 
-		// Token: 0x0600090D RID: 2317 RVA: 0x0005ECF8 File Offset: 0x0005CEF8
-		public void SendCurrentRangeBroadcastData(SendingClass pak, int id, int wordid)
-		{
-			try
-			{
-				bool flag = this.PlayList != null;
-				if (flag)
-				{
-					foreach (Players players in this.PlayList.Values)
-					{
-						bool flag2 = players.Client != null && players.Client.Running;
-						if (flag2)
-						{
-							bool flag3 = !players.Client.TreoMay;
-							if (flag3)
-							{
-								players.Client.SendPak(pak, id, wordid);
-							}
-						}
-						else
-						{
-							bool flag4 = this.Contains(players);
-							if (flag4)
-							{
-								this.PlayList.Remove(players.CharacterFullServerID);
-							}
-							bool flag5 = players.NpcList != null && players.NpcList.Count > 0;
-							if (flag5)
-							{
-								foreach (NpcClass npcClass in players.NpcList.Values)
-								{
-									bool flag6 = npcClass.Contains(players);
-									if (flag6)
-									{
-										npcClass.PlayList.Remove(players.CharacterFullServerID);
-									}
-								}
-							}
-							bool flag7 = players.Client != null;
-							if (flag7)
-							{
-								Form1.WriteLine(2, string.Concat(new string[] { "NPCTransmit当前范围QuangBaSoLieu   删除卡号人物：[", players.Userid, "]   [", players.UserName, "]" }));
-								players.Client.Dispose();
-								Form1.WriteLine(100, "Disconnected![Mã dis 04]");
-								logo.logdis("Disconnected![Mã dis 04]");
-							}
-						}
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				Form1.WriteLine(1, "NPCQuangBaSoLieu   error3：" + ((ex != null) ? ex.ToString() : null));
-			}
-		}
+        // Token: 0x0600090D RID: 2317 RVA: 0x0005ECF8 File Offset: 0x0005CEF8
+        //public void SendCurrentRangeBroadcastData(SendingClass pak, int id, int wordid)
+        //{
+        //	try
+        //	{
+        //		bool flag = this.PlayList != null;
+        //		if (flag)
+        //		{
+        //			foreach (Players players in this.PlayList.Values)
+        //			{
+        //				bool flag2 = players.Client != null && players.Client.Running;
+        //				if (flag2)
+        //				{
+        //					bool flag3 = !players.Client.TreoMay;
+        //					if (flag3)
+        //					{
+        //						players.Client.SendPak(pak, id, wordid);
+        //					}
+        //				}
+        //				else
+        //				{
+        //					bool flag4 = this.Contains(players);
+        //					if (flag4)
+        //					{
+        //						this.PlayList.Remove(players.CharacterFullServerID);
+        //					}
+        //					bool flag5 = players.NpcList != null && players.NpcList.Count > 0;
+        //					if (flag5)
+        //					{
+        //						foreach (NpcClass npcClass in players.NpcList.Values)
+        //						{
+        //							bool flag6 = npcClass.Contains(players);
+        //							if (flag6)
+        //							{
+        //								npcClass.PlayList.Remove(players.CharacterFullServerID);
+        //							}
+        //						}
+        //					}
+        //					bool flag7 = players.Client != null;
+        //					if (flag7)
+        //					{
+        //						Form1.WriteLine(2, string.Concat(new string[] { "NPCTransmit当前范围QuangBaSoLieu   删除卡号人物：[", players.Userid, "]   [", players.UserName, "]" }));
+        //						players.Client.Dispose();
+        //						Form1.WriteLine(100, "Disconnected![Mã dis 04]");
+        //						logo.logdis("Disconnected![Mã dis 04]");
+        //					}
+        //				}
+        //			}
+        //		}
+        //	}
+        //	catch (Exception ex)
+        //	{
+        //		Form1.WriteLine(1, "NPCQuangBaSoLieu   error3：" + ((ex != null) ? ex.ToString() : null));
+        //	}
+        //}
+        //public void SendCurrentRangeBroadcastData(SendingClass pak, int id, int wordid)
+        //{
+        //    try
+        //    {
+        //        if (this.PlayList == null)
+        //        {
+        //            Form1.WriteLine(1, "PlayList is null. Không thể gửi dữ liệu.");
+        //            return;
+        //        }
 
-		// Token: 0x0600090E RID: 2318 RVA: 0x0005EF1C File Offset: 0x0005D11C
-		public void LamMoiTuVongSoLieu()
-		{
-			try
-			{
-				bool flag = !this.NPCDeath;
-				if (flag)
-				{
-					this.NPCDeath = true;
-					bool quaiXuatHien_DuyNhatMotLan = this._QuaiXuatHien_DuyNhatMotLan;
-					if (quaiXuatHien_DuyNhatMotLan)
-					{
-						bool flag2 = this.PlayCw != null;
-						if (flag2)
-						{
-							this.PlayCw = null;
-						}
-						this.Play_null();
-						this.QuangBa_NPCDeathSoLieu();
-						this.Dispose();
-					}
-					else
-					{
-						bool flag3 = World.NPC_Action_New != 0;
-						if (flag3)
-						{
-							this.enableNpcAttack = false;
-							this.enableNpcMove = false;
-						}
-						else
-						{
-							bool flag4 = this.AutomaticAttack != null;
-							if (flag4)
-							{
-								this.AutomaticAttack.Enabled = false;
-							}
-							bool flag5 = this.AutomaticMove != null;
-							if (flag5)
-							{
-								this.AutomaticMove.Enabled = false;
-							}
-						}
-						bool flag6 = this.TuDongHoiSinh != null;
-						if (flag6)
-						{
-							this.TuDongHoiSinh.Interval = (double)(this.FLD_NEWTIME * 1000);
-							this.TuDongHoiSinh.Enabled = true;
-						}
-						else
-						{
-							this.TuDongHoiSinh = new Timer((double)(this.FLD_NEWTIME * 1000));
-							this.TuDongHoiSinh.Elapsed += this.TuDongHoiSinhEvent;
-							this.TuDongHoiSinh.Enabled = true;
-						}
-						bool flag7 = this.PlayCw != null;
-						if (flag7)
-						{
-							this.PlayCw = null;
-						}
-						this.Play_null();
-						this.QuangBa_NPCDeathSoLieu();
-					}
-				}
-			}
-			catch (Exception ex)
-			{
-				Form1.WriteLine(1, string.Concat(new object[] { "LamMoiTuVongSoLieu   error", this.FLD_PID, "|", this.Name, "   ", ex.Message }));
-			}
-		}
+        //        foreach (Players players in this.PlayList.Values)
+        //        {
+        //            if (players?.Client != null && players.Client.Running)
+        //            {
+        //                if (!players.Client.TreoMay)
+        //                {
+        //                    players.Client.SendPak(pak, id, wordid);
+        //                    Form1.WriteLine(1, $"Dữ liệu đã được gửi tới client của người chơi {players.UserName}.");
+        //                }
+        //            }
+        //            else
+        //            {
+        //                // Nếu client không hợp lệ, loại bỏ người chơi này khỏi danh sách PlayList
+        //                if (this.Contains(players))
+        //                {
+        //                    this.PlayList.Remove(players.CharacterFullServerID);
+        //                    Form1.WriteLine(1, $"Người chơi {players.UserName} đã bị loại bỏ khỏi PlayList do không hợp lệ.");
+        //                }
 
-		// Token: 0x0600090F RID: 2319 RVA: 0x0005F0F0 File Offset: 0x0005D2F0
-		public void GuiDiHaiThuocSoLieu()
-		{
-			bool flag = this.IsNpc == 2;
-			if (flag)
-			{
-				bool flag2 = this.TuDongHoiSinh != null;
-				if (flag2)
-				{
-					this.TuDongHoiSinh.Interval = (double)(this.FLD_NEWTIME * 1000);
-					this.TuDongHoiSinh.Enabled = true;
-				}
-				else
-				{
-					this.TuDongHoiSinh = new Timer((double)(this.FLD_NEWTIME * 1000));
-					this.TuDongHoiSinh.Elapsed += this.TuDongHoiSinhEvent;
-					this.TuDongHoiSinh.Enabled = true;
-				}
-				this.PlayCw = null;
-				this.Play_null();
-				this.QuangBa_NPCDeathSoLieu();
-			}
-		}
+        //                // Kiểm tra và loại bỏ NPC khỏi danh sách người chơi (nếu có)
+        //                if (players.NpcList != null && players.NpcList.Count > 0)
+        //                {
+        //                    foreach (NpcClass npcClass in players.NpcList.Values)
+        //                    {
+        //                        if (npcClass.Contains(players))
+        //                        {
+        //                            npcClass.PlayList.Remove(players.CharacterFullServerID);
+        //                            Form1.WriteLine(1, $"Người chơi {players.UserName} đã bị loại bỏ khỏi danh sách NPC {npcClass.Name}.");
+        //                        }
+        //                    }
+        //                }
 
-		// Token: 0x06000910 RID: 2320 RVA: 0x0005F19C File Offset: 0x0005D39C
-		public void GuiDuLieu_TuVong_MotLanCuaQuaiVat()
-		{
-			try
-			{
-				this.AbnormalStatusList();
-				this.EndAbnormalBloodDropStatusList();
-				bool flag = this.IsNpc != 1 && !this.NPCDeath;
-				if (flag)
-				{
-					bool flag2 = this.PlayCw != null;
-					if (flag2)
-					{
-						this.PlayCw = null;
-					}
-					this.Play_null();
-					this.QuangBa_NPCDeathSoLieu();
-					this.Dispose();
-				}
-			}
-			catch (Exception ex)
-			{
-				Form1.WriteLine(1, string.Concat(new object[] { "GuiDiTuVongSoLieu   error", this.FLD_PID, "|", this.Name, "   ", ex.Message }));
-			}
-		}
+        //                if (players.Client != null)
+        //                {
+        //                    Form1.WriteLine(2, $"NPCTransmit当前范围QuangBaSoLieu   删除卡号人物：[{players.Userid}]   [{players.UserName}]");
+        //                    players.Client.Dispose();
+        //                    Form1.WriteLine(100, "Disconnected![Mã dis 04]");
+        //                    logo.logdis("Disconnected![Mã dis 04]");
+        //                }
+        //            }
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Form1.WriteLine(1, "NPCQuangBaSoLieu error: " + ex.ToString());
+        //    }
+        //}
+        public void SendCurrentRangeBroadcastData(SendingClass pak, int id, int wordid)
+        {
+            try
+            {
+                if (this.PlayList == null)
+                {
+                    return;
+                }
 
-		// Token: 0x06000911 RID: 2321 RVA: 0x0005F264 File Offset: 0x0005D464
-		public void GuiDiTuVongSoLieu(int UserWorldId)
+                foreach (Players players in this.PlayList.Values)
+                {
+                    if (players?.Client != null && players.Client.Running)
+                    {
+                        if (!players.Client.TreoMay)
+                        {
+                            players.Client.SendPak(pak, id, wordid);
+                        }
+                    }
+                    else
+                    {
+                        if (this.Contains(players))
+                        {
+                            this.PlayList.Remove(players.CharacterFullServerID);
+                        }
+
+                        if (players.NpcList != null && players.NpcList.Count > 0)
+                        {
+                            foreach (NpcClass npcClass in players.NpcList.Values)
+                            {
+                                if (npcClass.Contains(players))
+                                {
+                                    npcClass.PlayList.Remove(players.CharacterFullServerID);
+                                }
+                            }
+                        }
+
+                        if (players.Client != null)
+                        {
+                            players.Client.Dispose();
+                            logo.logdis("Disconnected![Mã dis 04]");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Form1.WriteLine(1, "NPCQuangBaSoLieu error: " + ex.ToString());
+            }
+        }
+
+
+        // Token: 0x0600090E RID: 2318 RVA: 0x0005EF1C File Offset: 0x0005D11C
+        //      public void LamMoiTuVongSoLieu()
+        //{
+        //	try
+        //	{
+        //		bool flag = !this.NPCDeath;
+        //		if (flag)
+        //		{
+        //			this.NPCDeath = true;
+        //			bool quaiXuatHien_DuyNhatMotLan = this._QuaiXuatHien_DuyNhatMotLan;
+        //			if (quaiXuatHien_DuyNhatMotLan)
+        //			{
+        //				bool flag2 = this.PlayCw != null;
+        //				if (flag2)
+        //				{
+        //					this.PlayCw = null;
+        //				}
+        //				this.Play_null();
+        //				this.QuangBa_NPCDeathSoLieu();
+        //				this.Dispose();
+        //			}
+        //			else
+        //			{
+        //				bool flag3 = World.NPC_Action_New != 0;
+        //				if (flag3)
+        //				{
+        //					this.enableNpcAttack = false;
+        //					this.enableNpcMove = false;
+        //				}
+        //				else
+        //				{
+        //					bool flag4 = this.AutomaticAttack != null;
+        //					if (flag4)
+        //					{
+        //						this.AutomaticAttack.Enabled = false;
+        //					}
+        //					bool flag5 = this.AutomaticMove != null;
+        //					if (flag5)
+        //					{
+        //						this.AutomaticMove.Enabled = false;
+        //					}
+        //				}
+        //				bool flag6 = this.TuDongHoiSinh != null;
+        //				if (flag6)
+        //				{
+        //					this.TuDongHoiSinh.Interval = (double)(this.FLD_NEWTIME * 1000);
+        //					this.TuDongHoiSinh.Enabled = true;
+        //				}
+        //				else
+        //				{
+        //					this.TuDongHoiSinh = new Timer((double)(this.FLD_NEWTIME * 1000));
+        //					this.TuDongHoiSinh.Elapsed += this.TuDongHoiSinhEvent;
+        //					this.TuDongHoiSinh.Enabled = true;
+        //				}
+        //				bool flag7 = this.PlayCw != null;
+        //				if (flag7)
+        //				{
+        //					this.PlayCw = null;
+        //				}
+        //				this.Play_null();
+        //				this.QuangBa_NPCDeathSoLieu();
+        //			}
+        //		}
+        //	}
+        //	catch (Exception ex)
+        //	{
+        //		Form1.WriteLine(1, string.Concat(new object[] { "LamMoiTuVongSoLieu   error", this.FLD_PID, "|", this.Name, "   ", ex.Message }));
+        //	}
+        //}
+        public void LamMoiTuVongSoLieu()
+        {
+            try
+            {
+                if (!this.NPCDeath)
+                {
+                    this.NPCDeath = true;
+                  //  Form1.WriteLine(1, $"NPC {this.Name} (PID: {this.FLD_PID}) đã chết.");
+
+                    if (this._QuaiXuatHien_DuyNhatMotLan)
+                    {
+                        if (this.PlayCw != null)
+                        {
+                            this.PlayCw = null;
+                        }
+
+                        this.Play_null();
+                        this.QuangBa_NPCDeathSoLieu();
+                        this.Dispose();
+                    }
+                    else
+                    {
+                        if (World.NPC_Action_New != 0)
+                        {
+                            this.enableNpcAttack = false;
+                            this.enableNpcMove = false;
+                        }
+                        else
+                        {
+                            if (this.AutomaticAttack != null)
+                            {
+                                this.AutomaticAttack.Enabled = false;
+                            }
+                            if (this.AutomaticMove != null)
+                            {
+                                this.AutomaticMove.Enabled = false;
+                            }
+                        }
+
+                        if (this.TuDongHoiSinh != null)
+                        {
+                            this.TuDongHoiSinh.Interval = this.FLD_NEWTIME * 2000;
+                            this.TuDongHoiSinh.Enabled = true;
+                        }
+                        else
+                        {
+                            this.TuDongHoiSinh = new Timer(this.FLD_NEWTIME * 2000);
+                            this.TuDongHoiSinh.Elapsed += this.TuDongHoiSinhEvent;
+                            this.TuDongHoiSinh.Enabled = true;
+                        }
+
+                        if (this.PlayCw != null)
+                        {
+                            this.PlayCw = null;
+                        }
+
+                        this.Play_null();
+                        this.QuangBa_NPCDeathSoLieu();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Form1.WriteLine(1, $"LamMoiTuVongSoLieu error: {this.FLD_PID} | {this.Name} | {ex.Message}");
+            }
+        }
+
+
+        // Token: 0x0600090F RID: 2319 RVA: 0x0005F0F0 File Offset: 0x0005D2F0
+        //      public void GuiDiHaiThuocSoLieu()
+        //{
+        //	bool flag = this.IsNpc == 2;
+        //	if (flag)
+        //	{
+        //		bool flag2 = this.TuDongHoiSinh != null;
+        //		if (flag2)
+        //		{
+        //			this.TuDongHoiSinh.Interval = (double)(this.FLD_NEWTIME * 1000);
+        //			this.TuDongHoiSinh.Enabled = true;
+        //		}
+        //		else
+        //		{
+        //			this.TuDongHoiSinh = new Timer((double)(this.FLD_NEWTIME * 1000));
+        //			this.TuDongHoiSinh.Elapsed += this.TuDongHoiSinhEvent;
+        //			this.TuDongHoiSinh.Enabled = true;
+        //		}
+        //		this.PlayCw = null;
+        //		this.Play_null();
+        //		this.QuangBa_NPCDeathSoLieu();
+        //	}
+        //}
+        public void GuiDiHaiThuocSoLieu()
+        {
+            if (this.IsNpc == 2)
+            {
+                try
+                {
+                    if (this.TuDongHoiSinh != null)
+                    {
+                        this.TuDongHoiSinh.Interval = this.FLD_NEWTIME * 2000;
+                        this.TuDongHoiSinh.Enabled = true;
+                    }
+                    else
+                    {
+                        this.TuDongHoiSinh = new Timer(this.FLD_NEWTIME * 2000);
+                        this.TuDongHoiSinh.Elapsed += this.TuDongHoiSinhEvent;
+                        this.TuDongHoiSinh.Enabled = true;
+                    }
+
+                    this.PlayCw = null;
+                    this.Play_null();
+                    this.QuangBa_NPCDeathSoLieu();
+                }
+                catch (Exception ex)
+                {
+                    Form1.WriteLine(1, $"GuiDiHaiThuocSoLieu error: {this.FLD_PID} | {this.Name} | {ex.Message}");
+                }
+            }
+        }
+
+        // Token: 0x06000910 RID: 2320 RVA: 0x0005F19C File Offset: 0x0005D39C
+        //      public void GuiDuLieu_TuVong_MotLanCuaQuaiVat()
+        //{
+        //	try
+        //	{
+        //		this.AbnormalStatusList();
+        //		this.EndAbnormalBloodDropStatusList();
+        //		bool flag = this.IsNpc != 1 && !this.NPCDeath;
+        //		if (flag)
+        //		{
+        //			bool flag2 = this.PlayCw != null;
+        //			if (flag2)
+        //			{
+        //				this.PlayCw = null;
+        //			}
+        //			this.Play_null();
+        //			this.QuangBa_NPCDeathSoLieu();
+        //			this.Dispose();
+        //		}
+        //	}
+        //	catch (Exception ex)
+        //	{
+        //		Form1.WriteLine(1, string.Concat(new object[] { "GuiDiTuVongSoLieu   error", this.FLD_PID, "|", this.Name, "   ", ex.Message }));
+        //	}
+        //}
+        public void GuiDuLieu_TuVong_MotLanCuaQuaiVat()
+        {
+            try
+            {
+                this.AbnormalStatusList();
+                this.EndAbnormalBloodDropStatusList();
+
+                if (this.IsNpc != 1 && !this.NPCDeath)
+                {
+                    if (this.PlayCw != null)
+                    {
+                        this.PlayCw = null;
+                    }
+
+                    this.Play_null();
+                    this.QuangBa_NPCDeathSoLieu();
+                    this.Dispose();
+                }
+            }
+            catch (Exception ex)
+            {
+                Form1.WriteLine(1, $"GuiDuLieu_TuVong_MotLanCuaQuaiVat error: {this.FLD_PID} | {this.Name} | {ex.Message}");
+            }
+        }
+
+        // Token: 0x06000911 RID: 2321 RVA: 0x0005F264 File Offset: 0x0005D464
+        public void GuiDiTuVongSoLieu(int UserWorldId)
 		{
 			int num = 0;
 			Players players;
@@ -4217,12 +4775,12 @@ namespace RxjhServer
 								bool flag63 = this.TuDongHoiSinh != null;
 								if (flag63)
 								{
-									this.TuDongHoiSinh.Interval = (double)(this.FLD_NEWTIME * 1000);
+									this.TuDongHoiSinh.Interval = (double)(this.FLD_NEWTIME * 2000);
 									this.TuDongHoiSinh.Enabled = true;
 								}
 								else
 								{
-									this.TuDongHoiSinh = new Timer((double)(this.FLD_NEWTIME * 1000));
+									this.TuDongHoiSinh = new Timer((double)(this.FLD_NEWTIME * 2000));
 									this.TuDongHoiSinh.Elapsed += this.TuDongHoiSinhEvent;
 									this.TuDongHoiSinh.Enabled = true;
 								}

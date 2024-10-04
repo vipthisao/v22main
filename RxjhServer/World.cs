@@ -895,55 +895,89 @@ namespace RxjhServer
 			}
 		}
 
-		// Token: 0x060013BB RID: 5051 RVA: 0x001C1084 File Offset: 0x001BF284
-		private void WorldNpcEventTimer(object sender, ElapsedEventArgs e)
-		{
-			try
-			{
-				foreach (MapClass mapClass in World.Map.Values)
-				{
-					foreach (NpcClass npcClass in mapClass.npcTemplate.Values)
-					{
-						bool flag = npcClass.NPCDeath && npcClass.timeNpcRevival != DateTime.MinValue;
-						if (flag)
-						{
-							bool flag2 = npcClass.timeNpcRevival.Subtract(DateTime.Now).TotalSeconds < 0.0;
-							if (flag2)
-							{
-								npcClass.DoiMoi_NPC_HoiSinhSoLieu();
-								npcClass.timeNpcRevival = DateTime.MinValue;
-							}
-						}
-						else
-						{
-							bool flag3 = npcClass.CheckPlaylist() && !npcClass.NPCDeath;
-							if (flag3)
-							{
-								bool flag4 = npcClass.enableNpcMove && DateTime.Now.Subtract(npcClass.timeNpcMove).TotalMilliseconds > (double)npcClass.delayNpcMove && npcClass.FLD_PID != 15900;
-								if (flag4)
-								{
-									npcClass.NPC_Move();
-								}
-								else
-								{
-									bool flag5 = npcClass.enableNpcAttack && DateTime.Now.Subtract(npcClass.timeNpcAttack).TotalMilliseconds > (double)npcClass.delayNpcAttack && npcClass.FLD_PID != 15900 && !npcClass.TrangThai_BatThuong.ContainsKey(700314);
-									if (flag5)
-									{
-										npcClass.NPC_Attack();
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-			catch
-			{
-			}
-		}
-
-		// Token: 0x060013BC RID: 5052 RVA: 0x001C129C File Offset: 0x001BF49C
-		private void AutoChecking5Seccond()
+        // Token: 0x060013BB RID: 5051 RVA: 0x001C1084 File Offset: 0x001BF284
+        //private void WorldNpcEventTimer(object sender, ElapsedEventArgs e)
+        //{
+        //	try
+        //	{
+        //		foreach (MapClass mapClass in World.Map.Values)
+        //		{
+        //			foreach (NpcClass npcClass in mapClass.npcTemplate.Values)
+        //			{
+        //				bool flag = npcClass.NPCDeath && npcClass.timeNpcRevival != DateTime.MinValue;
+        //				if (flag)
+        //				{
+        //					bool flag2 = npcClass.timeNpcRevival.Subtract(DateTime.Now).TotalSeconds < 0.0;
+        //					if (flag2)
+        //					{
+        //						npcClass.DoiMoi_NPC_HoiSinhSoLieu();
+        //						npcClass.timeNpcRevival = DateTime.MinValue;
+        //					}
+        //				}
+        //				else
+        //				{
+        //					bool flag3 = npcClass.CheckPlaylist() && !npcClass.NPCDeath;
+        //					if (flag3)
+        //					{
+        //						bool flag4 = npcClass.enableNpcMove && DateTime.Now.Subtract(npcClass.timeNpcMove).TotalMilliseconds > (double)npcClass.delayNpcMove && npcClass.FLD_PID != 15900;
+        //						if (flag4)
+        //						{
+        //							npcClass.NPC_Move();
+        //						}
+        //						else
+        //						{
+        //							bool flag5 = npcClass.enableNpcAttack && DateTime.Now.Subtract(npcClass.timeNpcAttack).TotalMilliseconds > (double)npcClass.delayNpcAttack && npcClass.FLD_PID != 15900 && !npcClass.TrangThai_BatThuong.ContainsKey(700314);
+        //							if (flag5)
+        //							{
+        //								npcClass.NPC_Attack();
+        //							}
+        //						}
+        //					}
+        //				}
+        //			}
+        //		}
+        //	}
+        //	catch
+        //	{
+        //	}
+        //}
+        private void WorldNpcEventTimer(object sender, ElapsedEventArgs e)
+        {
+            try
+            {
+                foreach (MapClass mapClass in World.Map.Values)
+                {
+                    foreach (NpcClass npcClass in mapClass.npcTemplate.Values)
+                    {
+                        if (npcClass != null && npcClass.NPCDeath && npcClass.timeNpcRevival != DateTime.MinValue)
+                        {
+                            if (npcClass.timeNpcRevival.Subtract(DateTime.Now).TotalSeconds < 0.0)
+                            {
+                                npcClass.DoiMoi_NPC_HoiSinhSoLieu();
+                                npcClass.timeNpcRevival = DateTime.MinValue;
+                            }
+                        }
+                        else if (npcClass != null && npcClass.CheckPlaylist() && !npcClass.NPCDeath)
+                        {
+                            if (npcClass.enableNpcMove && DateTime.Now.Subtract(npcClass.timeNpcMove).TotalMilliseconds > (double)npcClass.delayNpcMove && npcClass.FLD_PID != 15900)
+                            {
+                                npcClass.NPC_Move();
+                            }
+                            else if (npcClass.enableNpcAttack && DateTime.Now.Subtract(npcClass.timeNpcAttack).TotalMilliseconds > (double)npcClass.delayNpcAttack && npcClass.FLD_PID != 15900 && !npcClass.TrangThai_BatThuong.ContainsKey(700314))
+                            {
+                                npcClass.NPC_Attack();
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Form1.WriteLine(1, "Error in WorldNpcEventTimer: " + ex.Message + " | StackTrace: " + ex.StackTrace);
+            }
+        }
+        // Token: 0x060013BC RID: 5052 RVA: 0x001C129C File Offset: 0x001BF49C
+        private void AutoChecking5Seccond()
 		{
 			try
 			{
@@ -2495,8 +2529,33 @@ namespace RxjhServer
 				World.HuyTacDungSafeMode = ((Config.IniReadValue("GameServer", "HuyTacDungSafeMode").Trim().Length == 0) ? World.HuyTacDungSafeMode : int.Parse(Config.IniReadValue("GameServer", "HuyTacDungSafeMode").Trim()));
 				World.HuyTacDungNHTGold = ((Config.IniReadValue("GameServer", "HuyTacDungNHTGold").Trim().Length == 0) ? World.HuyTacDungNHTGold : int.Parse(Config.IniReadValue("GameServer", "HuyTacDungNHTGold").Trim()));
 				World.DoVH_GiamDoBen_KhiDanhQuai = ((Config.IniReadValue("GameServer", "DoVH_GiamDoBen_KhiDanhQuai").Trim().Length == 0) ? World.DoVH_GiamDoBen_KhiDanhQuai : int.Parse(Config.IniReadValue("GameServer", "DoVH_GiamDoBen_KhiDanhQuai").Trim()));
-				World.ThoiGianApTrungHeaven_SoNgay = ((Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_SoNgay").Trim().Length == 0) ? World.ThoiGianApTrungHeaven_SoNgay : int.Parse(Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_SoNgay").Trim()));
-				World.Ninja_TocKich_TocDo = ((Config.IniReadValue("GameServer", "Ninja_TocKich_TocDo").Trim().Length == 0) ? World.Ninja_TocKich_TocDo : int.Parse(Config.IniReadValue("GameServer", "Ninja_TocKich_TocDo").Trim()));
+                World.ThoiGianApTrungHeaven_SoNgay = ((Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_SoNgay").Trim().Length == 0) ? World.ThoiGianApTrungHeaven_SoNgay : int.Parse(Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_SoNgay").Trim()));
+                World.ThoiGianApTrungHeaven_Gio = ((Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_Gio").Trim().Length == 0) ? World.ThoiGianApTrungHeaven_Gio : int.Parse(Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_Gio").Trim()));
+                World.ThoiGianApTrungHeaven_Phut = ((Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_Phut").Trim().Length == 0) ? World.ThoiGianApTrungHeaven_Phut : int.Parse(Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_Phut").Trim()));
+                World.ThoiGianApTrungHeaven_Giay = ((Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_Giay").Trim().Length == 0) ? World.ThoiGianApTrungHeaven_Giay : int.Parse(Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_Giay").Trim()));
+                //// Đọc giá trị giờ, phút, giây từ file Config
+                //string gioValue = Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_Gio").Trim();
+                //string phutValue = Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_Phut").Trim();
+                //string giayValue = Config.IniReadValue("GameServer", "ThoiGianApTrungHeaven_Giay").Trim();
+                //if (!string.IsNullOrEmpty(gioValue))
+                //{
+                //    int.TryParse(gioValue, out gio); // Nếu lỗi, giữ giá trị mặc định
+                //}
+
+                //if (!string.IsNullOrEmpty(phutValue))
+                //{
+                //    int.TryParse(phutValue, out phut);
+                //}
+
+                //if (!string.IsNullOrEmpty(giayValue))
+                //{
+                //    int.TryParse(giayValue, out giay);
+                //}
+
+                //// Tạo TimeSpan từ các giá trị giờ, phút, giây đã đọc
+                //ThoiGianApTrungHeaven = new TimeSpan(gio, phut, giay);
+                //// Nếu không có giá trị trong file cấu hình, giữ mặc định là 5 phút
+                World.Ninja_TocKich_TocDo = ((Config.IniReadValue("GameServer", "Ninja_TocKich_TocDo").Trim().Length == 0) ? World.Ninja_TocKich_TocDo : int.Parse(Config.IniReadValue("GameServer", "Ninja_TocKich_TocDo").Trim()));
 				World.CuongHoaTBVH_TieuHaoVHMoiCap = ((Config.IniReadValue("GameServer", "CuongHoaTBVH_TieuHaoVHMoiCap").Trim().Length == 0) ? World.CuongHoaTBVH_TieuHaoVHMoiCap : int.Parse(Config.IniReadValue("GameServer", "CuongHoaTBVH_TieuHaoVHMoiCap").Trim()));
 				World.BatTat_HeThongDiemThienPhu = ((Config.IniReadValue("GameServer", "BatTat_HeThongDiemThienPhu").Trim().Length == 0) ? World.BatTat_HeThongDiemThienPhu : int.Parse(Config.IniReadValue("GameServer", "BatTat_HeThongDiemThienPhu").Trim()));
 				World.Check_Key_Server = ((Config.IniReadValue("GameServer", "Check_Key_Server").Trim().Length == 0) ? World.Check_Key_Server : int.Parse(Config.IniReadValue("GameServer", "Check_Key_Server").Trim()));
@@ -13707,11 +13766,21 @@ namespace RxjhServer
 		// Token: 0x04000F9C RID: 3996
 		public static List<int> List_UpgradeStone_NguyenLieuID = new List<int>();
 
-		// Token: 0x04000F9D RID: 3997
-		public static int ThoiGianApTrungHeaven_SoNgay = 3;
+        // Token: 0x04000F9D RID: 3997
+        public static int ThoiGianApTrungHeaven_SoNgay = 0;
+        public static int  ThoiGianApTrungHeaven_Gio = 0; // Số giờ
+        public static int  ThoiGianApTrungHeaven_Phut = 1; // Số phút
+        public static int  ThoiGianApTrungHeaven_Giay = 0; // Số giây
+                                                        // Code mới: sử dụng TimeSpan để lưu trữ khoảng thời gian (ví dụ: 0 ngày 0 giờ 5 phút 0 giây)
+                                                        //   public static TimeSpan ThoiGianApTrungHeaven = new TimeSpan(0, 0, 5, 0); // 5 phút
+                                                        //// Giá trị mặc định
+                                                        //   int gio = 0;
+                                                        //   int phut = 5;
+                                                        //   int giay = 0;
 
-		// Token: 0x04000F9E RID: 3998
-		public static string GameServerProtectKey1 = "";
+
+        // Token: 0x04000F9E RID: 3998
+        public static string GameServerProtectKey1 = "";
 
 		// Token: 0x04000F9F RID: 3999
 		public static string GameServerProtectKey2 = "";

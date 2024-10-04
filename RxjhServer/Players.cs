@@ -16,6 +16,7 @@ using RxjhServer.DbClss;
 using RxjhServer.HelperTools;
 using RxjhServer.Network;
 using System.Threading.Tasks;
+using System.Globalization;
 
 using MoonSharp.Interpreter;
 using System.Linq;
@@ -525,32 +526,23 @@ namespace RxjhServer
                         // Ngắt bớt kết nối để chỉ còn lại số kết nối cho phép
                         int connectionsToDisconnect = duplicateCount - allowedDuplicates;
 
+                        // Kiểm tra xem có đủ kết nối để ngắt không
+                        if (connectionsToDisconnect > connections.Count)
+                        {
+                            connectionsToDisconnect = connections.Count;
+                        }
+
                         for (int i = 0; i < connectionsToDisconnect; i++)
                         {
                             var playerToDisconnect = connections[i];
                             if (playerToDisconnect != null) // Kiểm tra null để tránh lỗi
                             {
-                                //NetState netState;
-                                //bool flag48 = !World.list.TryGetValue(playerToDisconnect.Client.WorldId, out netState);
-                                //Form1.WriteLine(1, $"Attempting to disconnect User: {playerToDisconnect.Userid}, flag48: {flag48}");
-                                //if (flag48)
-                                //{
-                                //    playerToDisconnect.Client.Dispose();
-                                //    Form1.WriteLine(100, $"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 48]");
-                                //    logo.logdis($"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 48]");
-                                //    playerToDisconnect.Logout();
-                                //    playerToDisconnect.Dispose();
-                                //}
-                                if (playerToDisconnect != null)
-                                {
-                                    Form1.WriteLine(1, $"Attempting to disconnect User: {playerToDisconnect.Userid}");
-                                    playerToDisconnect.Client.Dispose();
-                                    Form1.WriteLine(100, $"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 1990]");
-                                    logo.logdis($"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 1990]");
-                                    playerToDisconnect.Logout();
-                                    playerToDisconnect.Dispose();
-                                }
+                                Form1.WriteLine(1, $"Attempting to disconnect User: {playerToDisconnect.Userid}");
+                                playerToDisconnect.Client.Dispose();
                                 Form1.WriteLine(100, $"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 1990]");
+                                logo.logdis($"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 1990]");
+                                playerToDisconnect.Logout();
+                                playerToDisconnect.Dispose();
                             }
                         }
                     }
@@ -569,6 +561,81 @@ namespace RxjhServer
                 Form1.WriteLine(1, "CheckAndHandleDuplicateUserMac() 出错 " + ex.Message);
             }
         }
+
+        //public void CheckAndHandleDuplicateUserMac(string userMac, int allowedDuplicates)
+        //{
+        //    try
+        //    {
+        //        // Xác thực đầu vào để tránh SQL Injection
+        //        if (string.IsNullOrEmpty(userMac) || userMac.Contains("'"))
+        //        {
+        //            Form1.WriteLine(1, "UserMac không hợp lệ.");
+        //            return;
+        //        }
+
+        //        // Sử dụng truy vấn trực tiếp với chuỗi đã được xác thực
+        //        DataTable dt = DBA.GetDBToDataTable(
+        //            $"SELECT COUNT(*) FROM TBL_UserLimited WHERE UserMac='{userMac}'",
+        //            "rxjhaccount");
+
+        //        // Kiểm tra kết quả của truy vấn
+        //        if (dt.Rows.Count > 0)
+        //        {
+        //            // Lưu số lượng trùng lặp vào biến
+        //            int duplicateCount = Convert.ToInt32(dt.Rows[0][0]);
+
+        //            if (duplicateCount > allowedDuplicates)
+        //            {
+        //                // Lấy tất cả các kết nối với UserMac đó
+        //                var connections = GetConnectionsByMac(userMac);
+
+        //                // Ngắt bớt kết nối để chỉ còn lại số kết nối cho phép
+        //                int connectionsToDisconnect = duplicateCount - allowedDuplicates;
+
+        //                for (int i = 0; i < connectionsToDisconnect; i++)
+        //                {
+        //                    var playerToDisconnect = connections[i];
+        //                    if (playerToDisconnect != null) // Kiểm tra null để tránh lỗi
+        //                    {
+        //                        //NetState netState;
+        //                        //bool flag48 = !World.list.TryGetValue(playerToDisconnect.Client.WorldId, out netState);
+        //                        //Form1.WriteLine(1, $"Attempting to disconnect User: {playerToDisconnect.Userid}, flag48: {flag48}");
+        //                        //if (flag48)
+        //                        //{
+        //                        //    playerToDisconnect.Client.Dispose();
+        //                        //    Form1.WriteLine(100, $"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 48]");
+        //                        //    logo.logdis($"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 48]");
+        //                        //    playerToDisconnect.Logout();
+        //                        //    playerToDisconnect.Dispose();
+        //                        //}
+        //                        if (playerToDisconnect != null)
+        //                        {
+        //                            Form1.WriteLine(1, $"Attempting to disconnect User: {playerToDisconnect.Userid}");
+        //                            playerToDisconnect.Client.Dispose();
+        //                            Form1.WriteLine(100, $"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 1990]");
+        //                            logo.logdis($"Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 1990]");
+        //                            playerToDisconnect.Logout();
+        //                            playerToDisconnect.Dispose();
+        //                        }
+        //                        Form1.WriteLine(100, $"UserMac {userMac} trùng lặp {duplicateCount} lần Disconnected![{playerToDisconnect.Userid}]-[{playerToDisconnect.UserName}][Mã dis 1990]");
+        //                    }
+        //                }
+        //            }
+        //            else
+        //            {
+        //                Form1.WriteLine(1, $"UserMac {userMac} trùng lặp {duplicateCount} lần, nhưng chưa vượt quá giới hạn cho phép.");
+        //            }
+        //        }
+        //        else
+        //        {
+        //            Form1.WriteLine(1, $"Không tìm thấy UserMac {userMac} trong cơ sở dữ liệu.");
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        Form1.WriteLine(1, "CheckAndHandleDuplicateUserMac() 出错 " + ex.Message);
+        //    }
+        //}
 
 
 
@@ -22320,20 +22387,56 @@ namespace RxjhServer
                                                                 if (flag607)
                                                                 {
                                                                     DateTime dateTime = new DateTime(1970, 1, 1, 7, 0, 0);
-                                                                    this.AddItemOptions(1000001150, num113, 1, 0, 0, 0, BitConverter.ToInt32(hcItimesClass119.VatPham_id, 0), (int)DateTime.Now.AddDays((double)World.ThoiGianApTrungHeaven_SoNgay).Subtract(dateTime).TotalSeconds, 0, 0, 0, 0, 0, 0);
-                                                                    DateTime dateTime2 = DateTime.Now.AddDays((double)World.ThoiGianApTrungHeaven_SoNgay);
+
+                                                                    // Lấy thời gian hiệu lực từ cấu hình
+                                                                    int hours = World.ThoiGianApTrungHeaven_Gio; // Số giờ
+                                                                    int minutes = World.ThoiGianApTrungHeaven_Phut; // Số phút
+                                                                    int seconds = World.ThoiGianApTrungHeaven_Giay; // Số giây
+
+                                                                    // Tính toán TimeSpan từ giờ, phút, giây
+                                                                    TimeSpan duration = new TimeSpan(hours, minutes, seconds);
+
+                                                                    // Thêm vật phẩm mới với thời gian hiệu lực tính theo giây
+                                                                    this.AddItemOptions(1000001150, num113, 1, 0, 0, 0,
+                                                                        BitConverter.ToInt32(hcItimesClass119.VatPham_id, 0),
+                                                                        (int)DateTime.Now.Add(duration).Subtract(dateTime).TotalSeconds,
+                                                                        0, 0, 0, 0, 0, 0);
+
+                                                                    // Tính toán thời gian hết hạn của vật phẩm
+                                                                    DateTime dateTime2 = DateTime.Now.Add(duration);
                                                                     long num114 = Convert.ToInt64(dateTime2.ToString("yyMMddHHmm"));
                                                                     TimeSpan timeSpan = dateTime2 - DateTime.Now;
+
                                                                     X_Xung_Hao_Duoc_Pham_Loai x_Xung_Hao_Duoc_Pham_Loai = new X_Xung_Hao_Duoc_Pham_Loai();
                                                                     x_Xung_Hao_Duoc_Pham_Loai.ThoiGian = (uint)num114;
                                                                     x_Xung_Hao_Duoc_Pham_Loai.DuocPhamID = 1000001150;
+
                                                                     this.TitleDrug.Add(x_Xung_Hao_Duoc_Pham_Loai.DuocPhamID, x_Xung_Hao_Duoc_Pham_Loai);
                                                                     this.NewDrugEffects(1000001150, 1, x_Xung_Hao_Duoc_Pham_Loai.ThoiGian, (uint)timeSpan.TotalMinutes);
+
                                                                     Buffer.BlockCopy(array4, 0, array3, 10, 2);
                                                                     Buffer.BlockCopy(BitConverter.GetBytes(num2), 0, array3, 26, 4);
                                                                     Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array3, 30, 4);
                                                                     goto IL_1E04B;
                                                                 }
+
+                                                                //if (flag607)
+                                                                //{
+                                                                //    DateTime dateTime = new DateTime(1970, 1, 1, 7, 0, 0);
+                                                                //    this.AddItemOptions(1000001150, num113, 1, 0, 0, 0, BitConverter.ToInt32(hcItimesClass119.VatPham_id, 0), (int)DateTime.Now.AddDays((double)World.ThoiGianApTrungHeaven_SoNgay).Subtract(dateTime).TotalSeconds, 0, 0, 0, 0, 0, 0);
+                                                                //    DateTime dateTime2 = DateTime.Now.AddDays((double)World.ThoiGianApTrungHeaven_SoNgay);
+                                                                //    long num114 = Convert.ToInt64(dateTime2.ToString("yyMMddHHmm"));
+                                                                //    TimeSpan timeSpan = dateTime2 - DateTime.Now;
+                                                                //    X_Xung_Hao_Duoc_Pham_Loai x_Xung_Hao_Duoc_Pham_Loai = new X_Xung_Hao_Duoc_Pham_Loai();
+                                                                //    x_Xung_Hao_Duoc_Pham_Loai.ThoiGian = (uint)num114;
+                                                                //    x_Xung_Hao_Duoc_Pham_Loai.DuocPhamID = 1000001150;
+                                                                //    this.TitleDrug.Add(x_Xung_Hao_Duoc_Pham_Loai.DuocPhamID, x_Xung_Hao_Duoc_Pham_Loai);
+                                                                //    this.NewDrugEffects(1000001150, 1, x_Xung_Hao_Duoc_Pham_Loai.ThoiGian, (uint)timeSpan.TotalMinutes);
+                                                                //    Buffer.BlockCopy(array4, 0, array3, 10, 2);
+                                                                //    Buffer.BlockCopy(BitConverter.GetBytes(num2), 0, array3, 26, 4);
+                                                                //    Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array3, 30, 4);
+                                                                //    goto IL_1E04B;
+                                                                //}
                                                                 this.SynthesisHint(num, 8, 0, this.Item_In_Bag[num2]);
                                                             }
                                                             else
@@ -22342,6 +22445,81 @@ namespace RxjhServer
                                                             }
                                                         }
                                                     }
+                                                    //else
+                                                    //{
+                                                    //    // Kiểm tra nếu không đủ 1 chỗ trống trong túi đồ
+                                                    //    bool flag605 = base.Find_Package_Empty_Number() < 1;
+                                                    //    if (flag605)
+                                                    //    {
+                                                    //        // Hiển thị thông báo khi không đủ chỗ trống
+                                                    //        base.HeThongNhacNho("Không đủ 1 chỗ trống trong túi đồ!!!", 51, "");
+                                                    //        this.SynthesisHint(num, 8, 0, this.Item_In_Bag[num2]);
+                                                    //    }
+                                                    //    else
+                                                    //    {
+                                                    //        // Tìm vị trí trống trong túi
+                                                    //        int num113 = base.Find_Package_Empty(this);
+                                                    //        X_Vat_Pham_Loai x_Vat_Pham_Loai4 = base.GetCharacterItemType(1000001150);
+
+                                                    //        // Kiểm tra nếu có vị trí trống và vật phẩm chưa tồn tại
+                                                    //        bool flag606 = num113 != -1 && x_Vat_Pham_Loai4 == null;
+                                                    //        if (flag606)
+                                                    //        {
+                                                    //            byte[] array50 = new byte[4];
+                                                    //            Buffer.BlockCopy(data, 14, array50, 0, 4);
+                                                    //            this.SubtractItems(BitConverter.ToInt32(array50, 0), 1);
+                                                    //            this.SubtractItems(hcItimesClass119.Index, 1);
+
+                                                    //            // Lấy lại loại vật phẩm sau khi trừ số lượng
+                                                    //            x_Vat_Pham_Loai4 = base.GetCharacterItemType(1000001150);
+                                                    //            bool flag607 = x_Vat_Pham_Loai4 == null;
+                                                    //            if (flag607)
+                                                    //            {
+                                                    //                DateTime dateTime = new DateTime(1970, 1, 1, 7, 0, 0);
+
+                                                    //                // Sử dụng TimeSpan từ World.ThoiGianApTrungHeaven
+                                                    //                TimeSpan duration = World.ThoiGianApTrungHeaven;
+
+                                                    //                // Thêm vật phẩm mới với thời gian hiệu lực tính theo giây
+                                                    //                this.AddItemOptions(1000001150, num113, 1, 0, 0, 0,
+                                                    //                    BitConverter.ToInt32(hcItimesClass119.VatPham_id, 0),
+                                                    //                    (int)DateTime.Now.Add(duration).Subtract(dateTime).TotalSeconds, 0, 0, 0, 0, 0, 0);
+
+                                                    //                // Tính toán thời gian hết hạn của vật phẩm
+                                                    //                DateTime dateTime2 = DateTime.Now.Add(duration); // Thêm TimeSpan từ config
+                                                    //                long num114 = Convert.ToInt64(dateTime2.ToString("yyMMddHHmmss")); // Bao gồm cả giây
+                                                    //                TimeSpan timeSpan = dateTime2 - DateTime.Now; // Tính khoảng thời gian hiệu lực
+
+                                                    //                // Tạo đối tượng mới cho loại dược phẩm
+                                                    //                X_Xung_Hao_Duoc_Pham_Loai x_Xung_Hao_Duoc_Pham_Loai = new X_Xung_Hao_Duoc_Pham_Loai();
+                                                    //                x_Xung_Hao_Duoc_Pham_Loai.ThoiGian = (uint)num114;
+                                                    //                x_Xung_Hao_Duoc_Pham_Loai.DuocPhamID = 1000001150;
+
+                                                    //                // Thêm dược phẩm vào danh sách của người chơi
+                                                    //                this.TitleDrug.Add(x_Xung_Hao_Duoc_Pham_Loai.DuocPhamID, x_Xung_Hao_Duoc_Pham_Loai);
+
+                                                    //                // Áp dụng hiệu ứng mới cho dược phẩm
+                                                    //                this.NewDrugEffects(1000001150, 1, x_Xung_Hao_Duoc_Pham_Loai.ThoiGian, (uint)timeSpan.TotalMinutes);
+
+                                                    //                // Cập nhật túi đồ sau khi thêm vật phẩm
+                                                    //                Buffer.BlockCopy(array4, 0, array3, 10, 2);
+                                                    //                Buffer.BlockCopy(BitConverter.GetBytes(num2), 0, array3, 26, 4);
+                                                    //                Buffer.BlockCopy(BitConverter.GetBytes(0), 0, array3, 30, 4);
+                                                    //                goto IL_1E04B;
+                                                    //            }
+
+                                                    //            // Nếu không thêm vật phẩm, đưa ra thông báo lỗi
+                                                    //            this.SynthesisHint(num, 8, 0, this.Item_In_Bag[num2]);
+                                                    //        }
+                                                    //        else
+                                                    //        {
+                                                    //            // Xử lý khi không tìm được vị trí trống
+                                                    //            this.SynthesisHint(num, 8, 0, this.Item_In_Bag[num2]);
+                                                    //        }
+                                                    //    }
+                                                    //}
+
+
                                                 }
                                             }
                                             else
@@ -27570,10 +27748,10 @@ namespace RxjhServer
                                                                                                                                             HcItimesClass hcItimesClass14 = hcItimesClass7;
                                                                                                                                             HcItimesClass hcItimesClass15 = hcItimesClass14;
                                                                                                                                             hcItimesClass15.CuongHoaSoLuong += random.Next(1, 3);
-                                                                                                                                            bool flag68 = hcItimesClass7.CuongHoaSoLuong > 10;
+                                                                                                                                            bool flag68 = hcItimesClass7.CuongHoaSoLuong > 15;
                                                                                                                                             if (flag68)
                                                                                                                                             {
-                                                                                                                                                hcItimesClass7.CuongHoaSoLuong = 10;
+                                                                                                                                                hcItimesClass7.CuongHoaSoLuong = 15;
                                                                                                                                             }
                                                                                                                                             break;
                                                                                                                                         }
@@ -27597,10 +27775,10 @@ namespace RxjhServer
                                                                                                                                             HcItimesClass hcItimesClass18 = hcItimesClass7;
                                                                                                                                             HcItimesClass hcItimesClass15 = hcItimesClass18;
                                                                                                                                             hcItimesClass15.CuongHoaSoLuong += random2.Next(1, 3);
-                                                                                                                                            bool flag69 = hcItimesClass7.CuongHoaSoLuong > 10;
+                                                                                                                                            bool flag69 = hcItimesClass7.CuongHoaSoLuong > 15;
                                                                                                                                             if (flag69)
                                                                                                                                             {
-                                                                                                                                                hcItimesClass7.CuongHoaSoLuong = 10;
+                                                                                                                                                hcItimesClass7.CuongHoaSoLuong = 15;
                                                                                                                                             }
                                                                                                                                             break;
                                                                                                                                         }
@@ -27664,7 +27842,7 @@ namespace RxjhServer
                                                                                                                             }
                                                                                                                         }
                                                                                                                     }
-                                                                                                                    bool flag75 = hcItimesClass7.CuongHoaSoLuong >= 15;
+                                                                                                                    bool flag75 = hcItimesClass7.CuongHoaSoLuong > 15;
                                                                                                                     if (flag75)
                                                                                                                     {
                                                                                                                         hcItimesClass7.CuongHoaSoLuong = 15;// item + den 15 cho trang bi  thinh 1
@@ -27838,7 +28016,7 @@ namespace RxjhServer
                                                                                                                                             hcItimesClass7.CuongHoaLoaiHinh = 0;
                                                                                                                                         }
                                                                                                                                         //bool flag95 = hcItimesClass7.CuongHoaSoLuong == 9; thinh 2
-                                                                                                                                        bool flag95 = hcItimesClass7.CuongHoaSoLuong >= 15;
+                                                                                                                                        bool flag95 = hcItimesClass7.CuongHoaSoLuong > 15;
 
                                                                                                                                         if (flag95)
                                                                                                                                         {
@@ -34723,7 +34901,7 @@ namespace RxjhServer
                                                         num111 = 5;
                                                         double num112 = (double)RNG.Next(20, 110);
                                                         double num113 = (double)(hcItimesClass153.CuongHoaSoLuong * 10);
-                                                        bool flag826 = hcItimesClass153.CuongHoaSoLuong >= 10;
+                                                        bool flag826 = hcItimesClass153.CuongHoaSoLuong >= 15; //chinh thu xem ao co + tren 15 ko
                                                         if (flag826)
                                                         {
                                                             this.HopThanhVatPham_Table.Clear();
@@ -88996,6 +89174,13 @@ namespace RxjhServer
         {
             try
             {
+                // Ghi log đầu tiên để kiểm tra tham số đầu vào
+                //if (Person == null)
+                //{
+                //    Form1.WriteLine(1, "Lỗi trong phương thức Death: Tham số Person bị null.");
+                //    return;
+                //}
+                //Form1.WriteLine(1, "Bắt đầu xử lý nhân vật chết trong phương thức Death.");
                 bool flag = this.Wait_Trade != 0;
                 if (flag)
                 {
@@ -89053,6 +89238,7 @@ namespace RxjhServer
                         }
                     }
                 }
+                
                 bool flag7 = base.NhanVatToaDo_BanDo != 7001;
                 if (flag7)
                 {
@@ -89237,23 +89423,68 @@ namespace RxjhServer
                                         }
                                         else
                                         {
+                                            // Kiểm tra sự kiện hỗn chiến có đang diễn ra không
+                                            //Form1.WriteLine(1, $"Kiểm tra bản đồ hiện tại: {base.NhanVatToaDo_BanDo}");
                                             bool flag27 = base.NhanVatToaDo_BanDo == World.HonChien_BanDoID;
+
                                             if (flag27)
                                             {
-                                                bool flag28 = World.HonChienEvent != null && World.HonChien_Process == 2;
-                                                if (flag28)
+                                                Form1.WriteLine(1, "Sự kiện hỗn chiến đang diễn ra.");
+
+                                                // Kiểm tra xem danh sách người chơi hỗn chiến có rỗng không
+                                                if (World.List_PlayerHonChien == null)
                                                 {
-                                                    HonChienTopClass honChienTopClass = World.List_PlayerHonChien[Person.UserName];
-                                                    HonChienTopClass honChienTopClass2 = World.List_PlayerHonChien[base.UserName];
+                                                    Form1.WriteLine(1, "Lỗi: World.List_PlayerHonChien bị null.");
+                                                    return;
+                                                }
+                                                base.PlayerTuVong = true;
+                                                // Kiểm tra sự tồn tại của `Person`
+                                                if (Person == null)
+                                                {
+                                                    Form1.WriteLine(1, "Lỗi: Tham số Person bị null.");
+                                                    Person = this;
+                                                    return;
+                                                }
+
+                                                // Kiểm tra sự tồn tại của người chơi trong danh sách hỗn chiến
+                                                if (World.List_PlayerHonChien.ContainsKey(Person.UserName) && World.List_PlayerHonChien.ContainsKey(base.UserName))
+                                                {
+                                                    Form1.WriteLine(1, "Tìm thấy người chơi trong danh sách World.List_PlayerHonChien.");
+
+                                                    // Kiểm tra xem các đối tượng `HonChienTopClass` có bị null không
+                                                    HonChienTopClass honChienTopClass;
+                                                    HonChienTopClass honChienTopClass2;
+                                                    if (!World.List_PlayerHonChien.TryGetValue(Person.UserName, out honChienTopClass) || honChienTopClass == null)
+                                                    {
+                                                        Form1.WriteLine(1, $"Lỗi: Không tìm thấy hoặc đối tượng {Person.UserName} trong danh sách World.List_PlayerHonChien bị null.");
+                                                        return;
+                                                    }
+
+                                                    if (!World.List_PlayerHonChien.TryGetValue(base.UserName, out honChienTopClass2) || honChienTopClass2 == null)
+                                                    {
+                                                        Form1.WriteLine(1, $"Lỗi: Không tìm thấy hoặc đối tượng {base.UserName} trong danh sách World.List_PlayerHonChien bị null.");
+                                                        return;
+                                                    }
+
+                                                    // Tiến hành xử lý sau khi đã xác minh đối tượng
                                                     this.HonChien_KiemSoatDiemPK(honChienTopClass, honChienTopClass2);
                                                     this.MovingRandom_HonChienNMH();
+                                                    base.NhanVat_HP = base.CharacterMax_HP;
+                                                    this.CapNhat_HP_MP_SP();
+                                                    base.PlayerTuVong = false;
                                                 }
-                                                base.NhanVat_HP = base.CharacterMax_HP;
-                                                this.CapNhat_HP_MP_SP();
-                                                base.PlayerTuVong = false;
+                                                else
+                                                {
+                                                    Form1.WriteLine(1, "Lỗi: Không tìm thấy người chơi trong danh sách World.List_PlayerHonChien.");
+                                                    return;
+                                                }
                                             }
+                                           
+
                                             else
                                             {
+                                                // Các xử lý khác khi không phải bản đồ hỗn chiến
+                                                //Form1.WriteLine(1, "Nhân vật không chết trong bản đồ sự kiện hỗn chiến, tiếp tục xử lý các bản đồ khác.");
                                                 bool flag29 = base.NhanVatToaDo_BanDo == 40101;
                                                 if (flag29)
                                                 {
@@ -90529,7 +90760,7 @@ namespace RxjhServer
                 float num3 = (float)((int)Math.Sqrt((double)(num * num + num2 * num2)));
                 flag2 = num3 <= (float)far_;
             }
-            Form1.WriteLine(1, $"[FindPlayers] Tìm thấy người chơi: {Play.UserName}, Kết quả: {flag2}");
+            //Form1.WriteLine(1, $"[FindPlayers] Tìm thấy người chơi: {Play.UserName}, Kết quả: {flag2}");
             return flag2;
         }
 
@@ -108523,45 +108754,102 @@ namespace RxjhServer
                     if (!this.bFlagOnAuto)
                     {
                         this.bFlagOnAuto = true;
-                        Form1.WriteLine(1, $"[Auto-Offline] Bắt đầu thực hiện auto tấn công hoặc buff. Nhân vật: {base.UserName}");
+                        // Form1.WriteLine(1, $"[Auto-Offline] Bắt đầu thực hiện auto tấn công hoặc buff. Nhân vật: {base.UserName}");
 
+                        // Kiểm tra nếu nhân vật đã tử vong
                         if (base.PlayerTuVong || base.NhanVat_HP <= 0)
                         {
-                            Form1.WriteLine(1, $"[Auto-Offline] Nhân vật đã tử vong. Đang hồi sinh. Nhân vật: {base.UserName}");
+                            // Form1.WriteLine(1, $"[Auto-Offline] Nhân vật đã tử vong. Đang hồi sinh. Nhân vật: {base.UserName}");
                             Auto_HoiSinhOffline();
                         }
                         else
                         {
+                            // Kiểm tra và xử lý khi HP thấp
                             if (base.NhanVat_HP <= (int)((double)base.CharacterMax_HP * 0.8))
                             {
-                                Form1.WriteLine(1, $"[Auto-Offline] HP thấp. Đang hồi phục HP. Nhân vật: {base.UserName}");
                                 HandleLowHealth();
                             }
 
+                            // Kiểm tra và xử lý khi MP thấp
                             if (base.NhanVat_MP <= (int)((double)base.CharacterMax_MP * 0.5))
                             {
-                                Form1.WriteLine(1, $"[Auto-Offline] MP thấp. Đang hồi phục MP. Nhân vật: {base.UserName}");
                                 HandleLowMana();
                             }
 
-                            Form1.WriteLine(1, $"[Auto-Offline] Thực hiện tấn công. Nhân vật: {base.UserName}");
-                            HandleOffAttack();
-                            Form1.WriteLine(1, $"[Auto-Offline] Thực hiện nhặt đồ. Nhân vật: {base.UserName}");
-                            HandlePickupItem();
-                        }
+                            // Kiểm tra túi đầy và xóa vật phẩm
+                            if (CheckFullBag())
+                            {
+                                Auto_DeleteItems(90, 95);
+                            }
 
-                        this.bFlagOnAuto = false;
-                        Form1.WriteLine(1, $"[Auto-Offline] Kết thúc thực hiện auto tấn công hoặc buff. Nhân vật: {base.UserName}");
+                            // Xử lý tấn công hoặc buff dựa trên chế độ
+                            if (this.Auto_DanhQuai_HinhThuc == 1)
+                            {
+                                HandleOffAttack();
+                                HandlePickupItem();
+                            }
+                            else if (this.Auto_DanhQuai_HinhThuc == 2)
+                            {
+                                Auto_Offline_Buff();
+                            }
+                        }
                     }
                 }
                 catch (Exception ex)
                 {
-                    // Log any exceptions
-                    Form1.WriteLine(1, $"[Không chạy Auto offline attack  !!!] Error: {ex.Message}. Nhân vật: {base.UserName}");
+                    // Log chi tiết ngoại lệ với stack trace để dễ dàng debug
+                    Form1.WriteLine(1, $"[Không chạy Auto offline attack!!!] Error: {ex.Message}, StackTrace: {ex.StackTrace}. Nhân vật: {base.UserName}");
+                }
+                finally
+                {
+                    // Đảm bảo cờ luôn được reset về false
+                    this.bFlagOnAuto = false;
+                    // Form1.WriteLine(1, $"[Auto-Offline] Kết thúc thực hiện auto tấn công hoặc buff. Nhân vật: {base.UserName}");
                 }
             }
         }
 
+        // Hàm kiểm tra túi có đầy không
+        private bool CheckFullBag()
+        {
+            // Giả định hàm này kiểm tra xem hòm đồ đã đầy chưa, trả về true nếu đầy
+            return this.Find_Package_Empty(this) == -1;
+        }
+
+        // Hàm xóa item từ vị trí 90 đến 95
+        // Hàm xóa item từ vị trí startPos đến endPos
+        private void Auto_DeleteItems(int startPos, int endPos)
+        {
+            try
+            {
+                for (int i = startPos; i <= endPos; i++)
+                {
+                    bool flag = !this.Item_In_Bag[i].Vat_Pham_Khoa_Lai; // Chỉ xóa item nếu không bị khóa
+                    if (flag)
+                    {
+                        this.Item_In_Bag[i].VatPham_byte = new byte[World.KichThuoc_Cua1VatPham_TrongDatabase]; // Xóa item
+                        logo.commanddelitem(string.Concat(new object[]
+                        {
+                    "[", base.Userid, "] [", base.UserName, "] | [", i, "] | [",
+                    this.Item_In_Bag[i].GetItemGlobal_ID, "] | [", this.Item_In_Bag[i].GetVatPham_ID,
+                    "] [", this.Item_In_Bag[i].GetVatPhamSoLuong, "] [",
+                    this.Item_In_Bag[i].FLD_MAGIC0, "] [", this.Item_In_Bag[i].FLD_MAGIC1,
+                    "] [", this.Item_In_Bag[i].FLD_MAGIC2, "] [", this.Item_In_Bag[i].FLD_MAGIC3,
+                    "] [", this.Item_In_Bag[i].FLD_MAGIC4, "] [", this.Item_In_Bag[i].FLD_FJ_LowSoul,
+                    "] [", this.Item_In_Bag[i].FLD_FJ_TrungCapPhuHon, "] [",
+                    this.Item_In_Bag[i].FLD_FJ_TienHoa, "] [", this.Item_In_Bag[i].Vat_Pham_Khoa_Lai.ToString(),
+                    "] [", this.Item_In_Bag[i].FLD_DAY1, "];/[", this.Item_In_Bag[i].FLD_DAY2, "]"
+                        }));
+                    }
+                }
+                base.Update_Item_In_Bag(); // Cập nhật túi đồ sau khi xóa
+                base.HeThongNhacNho($"Đã xóa vật phẩm từ vị trí [{startPos}] đến [{endPos}] thành công.", 7, "");
+            }
+            catch (Exception ex)
+            {
+                base.HeThongNhacNho($"Xóa vật phẩm thất bại: {ex.Message}", 7, "");
+            }
+        }
 
         //public void Auto_Offline_Function(object sender, ElapsedEventArgs e)
         //{
@@ -108585,7 +108873,7 @@ namespace RxjhServer
         // Token: 0x06000C60 RID: 3168 RVA: 0x0016A22C File Offset: 0x0016842C
         public void Auto_PickUpOFfline()
         {
-            Form1.WriteLine(1, $"[Auto-Offline] Bắt đầu quá trình nhặt đồ. Nhân vật: {base.UserName}");
+           // Form1.WriteLine(1, $"[Auto-Offline] Bắt đầu quá trình nhặt đồ. Nhân vật: {base.UserName}");
             try
             {
                 bool itemPickedUp = false;
@@ -108599,12 +108887,12 @@ namespace RxjhServer
                     if (players != null && this.FindPlayers(50, players) && players.Client?.TreoMay == true)
                     {
                         string itemName = x_Mat_Dat_Vat_Pham_Loai?.VatPham?.DatDuocVatPhamTen_XungHao() ?? "Unknown";
-                        Form1.WriteLine(1, $"[Auto-Offline] Đang xử lý nhặt đồ cho nhân vật: {players.UserName}. Đồ: {itemName}");
+                        //Form1.WriteLine(1, $"[Auto-Offline] Đang xử lý nhặt đồ cho nhân vật: {players.UserName}. Đồ: {itemName}");
 
                         if (x_Mat_Dat_Vat_Pham_Loai.VatPham.VatPham_TongTrongLuong + players.CharacterCurrentWeight >= players.TheTotalWeightOfTheCharacter)
                         {
                             players.PickUpItemReminder(2, x_Mat_Dat_Vat_Pham_Loai.id);
-                            Form1.WriteLine(1, $"[Auto-Offline] Không nhặt được đồ vì quá tải. Nhân vật: {players.UserName}, Đồ: {itemName}");
+                          //  Form1.WriteLine(1, $"[Auto-Offline] Không nhặt được đồ vì quá tải. Nhân vật: {players.UserName}, Đồ: {itemName}");
                         }
                         else
                         {
@@ -108613,7 +108901,7 @@ namespace RxjhServer
                             if (num == -1)
                             {
                                 players.PickUpItemReminder(7, x_Mat_Dat_Vat_Pham_Loai.id);
-                                Form1.WriteLine(1, $"[Auto-Offline] Không có chỗ trống trong túi. Nhân vật: {players.UserName}, Đồ: {itemName}");
+                               // Form1.WriteLine(1, $"[Auto-Offline] Không có chỗ trống trong túi. Nhân vật: {players.UserName}, Đồ: {itemName}");
                             }
                             else if (World.Itme.TryGetValue(BitConverter.ToInt32(x_Mat_Dat_Vat_Pham_Loai.VatPham.VatPham_ID, 0), out itmeClass))
                             {
@@ -108633,7 +108921,7 @@ namespace RxjhServer
                                 players.ActionExpression(100);
                                 x_Mat_Dat_Vat_Pham_Loai.npcydtheout();
                                 itemPickedUp = true;
-                                Form1.WriteLine(1, $"[Auto-Offline] Nhặt đồ thành công. Nhân vật: {players.UserName}, Đồ: {itemName}");
+                                //Form1.WriteLine(1, $"[Auto-Offline] Nhặt đồ thành công. Nhân vật: {players.UserName}, Đồ: {itemName}");
                             }
                         }
                     }
@@ -108644,12 +108932,12 @@ namespace RxjhServer
                             if (this.FindPlayers(50, players2) && players2.Client?.TreoMay == true)
                             {
                                 string itemName2 = x_Mat_Dat_Vat_Pham_Loai?.VatPham?.DatDuocVatPhamTen_XungHao() ?? "Unknown";
-                                Form1.WriteLine(1, $"[Auto-Offline] Đang xử lý nhặt đồ cho nhân vật: {players2.UserName}. Đồ: {itemName2}");
+                               // Form1.WriteLine(1, $"[Auto-Offline] Đang xử lý nhặt đồ cho nhân vật: {players2.UserName}. Đồ: {itemName2}");
 
                                 if (x_Mat_Dat_Vat_Pham_Loai.VatPham.VatPham_TongTrongLuong + players2.CharacterCurrentWeight >= players2.TheTotalWeightOfTheCharacter)
                                 {
                                     players2.PickUpItemReminder(2, x_Mat_Dat_Vat_Pham_Loai.id);
-                                    Form1.WriteLine(1, $"[Auto-Offline] Không nhặt được đồ vì quá tải. Nhân vật: {players2.UserName}, Đồ: {itemName2}");
+                                  //  Form1.WriteLine(1, $"[Auto-Offline] Không nhặt được đồ vì quá tải. Nhân vật: {players2.UserName}, Đồ: {itemName2}");
                                 }
                                 else
                                 {
@@ -108658,7 +108946,7 @@ namespace RxjhServer
                                     if (num2 == -1)
                                     {
                                         players2.PickUpItemReminder(7, x_Mat_Dat_Vat_Pham_Loai.id);
-                                        Form1.WriteLine(1, $"[Auto-Offline] Không có chỗ trống trong túi. Nhân vật: {players2.UserName}, Đồ: {itemName2}");
+                                       // Form1.WriteLine(1, $"[Auto-Offline] Không có chỗ trống trong túi. Nhân vật: {players2.UserName}, Đồ: {itemName2}");
                                     }
                                     else if (World.Itme.TryGetValue(BitConverter.ToInt32(x_Mat_Dat_Vat_Pham_Loai.VatPham.VatPham_ID, 0), out itmeClass2))
                                     {
@@ -108678,7 +108966,7 @@ namespace RxjhServer
                                         players2.ActionExpression(100);
                                         x_Mat_Dat_Vat_Pham_Loai.npcydtheout();
                                         itemPickedUp = true;
-                                        Form1.WriteLine(1, $"[Auto-Offline] Nhặt đồ thành công. Nhân vật: {players2.UserName}, Đồ: {itemName2}");
+                                       // Form1.WriteLine(1, $"[Auto-Offline] Nhặt đồ thành công. Nhân vật: {players2.UserName}, Đồ: {itemName2}");
                                     }
                                 }
                             }
@@ -108689,18 +108977,18 @@ namespace RxjhServer
 
                 if (!itemAvailable)
                 {
-                    Form1.WriteLine(1, $"[Auto-Offline] Không có đồ nào để nhặt. Nhân vật: {base.UserName}");
+                   // Form1.WriteLine(1, $"[Auto-Offline] Không có đồ nào để nhặt. Nhân vật: {base.UserName}");
                 }
                 else if (!itemPickedUp)
                 {
-                    Form1.WriteLine(1, $"[Auto-Offline] Không có đồ nào được nhặt. Nhân vật: {base.UserName}");
+                   // Form1.WriteLine(1, $"[Auto-Offline] Không có đồ nào được nhặt. Nhân vật: {base.UserName}");
                 }
             }
             catch (Exception ex)
             {
-                Form1.WriteLine(1, $"[Auto-Offline] Lỗi khi nhặt đồ: {ex.Message}. Nhân vật: {base.UserName}");
+               // Form1.WriteLine(1, $"[Auto-Offline] Lỗi khi nhặt đồ: {ex.Message}. Nhân vật: {base.UserName}");
             }
-            Form1.WriteLine(1, $"[Auto-Offline] Kết thúc quá trình nhặt đồ. Nhân vật: {base.UserName}");
+            //Form1.WriteLine(1, $"[Auto-Offline] Kết thúc quá trình nhặt đồ. Nhân vật: {base.UserName}");
         }
 
 
@@ -108988,24 +109276,24 @@ namespace RxjhServer
 
         private void HandleLowHealth()
         {
-            Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Giảm HP: Trước khi hồi phục - HP: " + base.NhanVat_HP);
+           // Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Giảm HP: Trước khi hồi phục - HP: " + base.NhanVat_HP);
             base.Player_Money -= 5000L;
             base.Player_MoneyX -= 5000L;
             base.AddBlood(200000);
             EffectOfTakingMedicine(1000000102);
             CapNhat_HP_MP_SP();
-            Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Hồi phục HP: Sau khi hồi phục - HP: " + base.NhanVat_HP);
+            //Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Hồi phục HP: Sau khi hồi phục - HP: " + base.NhanVat_HP);
         }
 
         private void HandleLowMana()
         {
-            Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Giảm MP: Trước khi hồi phục - MP: " + base.NhanVat_MP);
+            //Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Giảm MP: Trước khi hồi phục - MP: " + base.NhanVat_MP);
             base.Player_Money -= 5000L;
             base.Player_MoneyX -= 5000L;
             MagicUse(200000.0);
             EffectOfTakingMedicine(1000000104);
             CapNhat_HP_MP_SP();
-            Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Hồi phục MP: Sau khi hồi phục - MP: " + base.NhanVat_MP);
+           // Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Hồi phục MP: Sau khi hồi phục - MP: " + base.NhanVat_MP);
         }
         private int writeCount = 0;
         private void HandleOffAttack()
@@ -109028,7 +109316,7 @@ namespace RxjhServer
                 {
                     if (npcClass2.Rxjh_HP > 0 && targetID == npcClass2.FLD_INDEX)
                     {
-                        Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Tấn công quái vật. TargetID: {targetID}, HP: {npcClass2.Rxjh_HP}, Vị trí nhân vật: X={base.NhanVatToaDo_X}, Y={base.NhanVatToaDo_Y}, Z={base.NhanVatToaDo_Z}, Map={base.NhanVatToaDo_BanDo}");
+                       // Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Tấn công quái vật. TargetID: {targetID}, HP: {npcClass2.Rxjh_HP}, Vị trí nhân vật: X={base.NhanVatToaDo_X}, Y={base.NhanVatToaDo_Y}, Z={base.NhanVatToaDo_Z}, Map={base.NhanVatToaDo_BanDo}");
                         if (OffLine_TreoMay_VoCong_ID != 0 && OffLine_TreoMay_VoCong_ID != 400001)
                         {
                             MagicAttack(OffLine_TreoMay_VoCong_ID, targetID);
@@ -109055,7 +109343,7 @@ namespace RxjhServer
 
                 if (OffLine_TreoMay_BanDo != base.NhanVatToaDo_BanDo)
                 {
-                    Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Di chuyển về vị trí ban đầu. Địa tọa hiện tại: X={currentX}, Y={currentY}, Z={currentZ}, Map={currentMap}, Nhân vật={Nick_Name}");
+                    //Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Di chuyển về vị trí ban đầu. Địa tọa hiện tại: X={currentX}, Y={currentY}, Z={currentZ}, Map={currentMap}, Nhân vật={Nick_Name}");
                     Mobile((float)OffLine_TreoMay_ToaDo_X, (float)OffLine_TreoMay_ToaDo_Y, currentZ, OffLine_TreoMay_BanDo, 0);
                     characterMoved = true;
                 }
@@ -109066,14 +109354,14 @@ namespace RxjhServer
 
                 if (characterMoved)
                 {
-                    Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Di chuyển thành công. Tọa độ hiện tại: X={currentX}, Y={currentY}, Z={currentZ}, Map={currentMap}, Nhân vật={Nick_Name}");
+                    //Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Di chuyển thành công. Tọa độ hiện tại: X={currentX}, Y={currentY}, Z={currentZ}, Map={currentMap}, Nhân vật={Nick_Name}");
                 }
                 else
                 {
                     writeCount++;
                     if (writeCount >= 5)
                     {
-                        Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Di chuyển về vị trí: X={OffLine_TreoMay_ToaDo_X}, Y={OffLine_TreoMay_ToaDo_Y}, Map={OffLine_TreoMay_BanDo}");
+                        //Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Di chuyển về vị trí: X={OffLine_TreoMay_ToaDo_X}, Y={OffLine_TreoMay_ToaDo_Y}, Map={OffLine_TreoMay_BanDo}");
                         Mobile((float)OffLine_TreoMay_ToaDo_X, (float)OffLine_TreoMay_ToaDo_Y, currentZ, OffLine_TreoMay_BanDo, 0);
                     }
                 }
@@ -109091,7 +109379,7 @@ namespace RxjhServer
                 {
                     players.OffAttack_PickupItem = 1;
                     itemFound = true;
-                    Form1.WriteLine(1, $"[Auto-Offline] Nhặt đồ: {x_Mat_Dat_Vat_Pham_Loai.VatPham.VatPham_ID},{x_Mat_Dat_Vat_Pham_Loai.VatPham.VatPhamstring}, Nhân vật: {base.UserName}");
+                   // Form1.WriteLine(1, $"[Auto-Offline] Nhặt đồ: {x_Mat_Dat_Vat_Pham_Loai.VatPham.VatPham_ID},{x_Mat_Dat_Vat_Pham_Loai.VatPham.VatPhamstring}, Nhân vật: {base.UserName}");
                     break;
                 }
             }
@@ -109101,7 +109389,7 @@ namespace RxjhServer
             }
             else
             {
-                Form1.WriteLine(1, $"[Auto-Offline] Không tìm thấy đồ để nhặt. Nhân vật: {base.UserName}");
+               // Form1.WriteLine(1, $"[Auto-Offline] Không tìm thấy đồ để nhặt. Nhân vật: {base.UserName}");
             }
         }
 
@@ -109114,7 +109402,7 @@ namespace RxjhServer
 
             if ((int)distance > 200)
             {
-                Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Quá xa vị trí ban đầu. Đang di chuyển về vị trí ban đầu.");
+               // Form1.WriteLine(1, $"Nhân vật: {base.UserName} [Auto-Offline] Quá xa vị trí ban đầu. Đang di chuyển về vị trí ban đầu.");
                 OffLine_TreoMay_CongKich_QuaiVat = 0;
                 Offline_DiChuyen_Packet(this, (float)OffLine_TreoMay_ToaDo_X, (float)OffLine_TreoMay_ToaDo_Y, (float)distance);
             }
@@ -109126,7 +109414,7 @@ namespace RxjhServer
                     OffLine_TreoMay_CongKich_QuaiVat = TuDong_CongKich_NPC_MucTieu(this, base.NhanVatToaDo_X, base.NhanVatToaDo_Y);
                     if (OffLine_TreoMay_CongKich_QuaiVat <= 10000 && OffLine_TreoMay_CongKich_QuaiVat != 0)
                     {
-                        Form1.WriteLine(1, "Offline tự động đánh quái bị lỗi: Target[" + OffLine_TreoMay_CongKich_QuaiVat + "] hiện tại không phải Monter -> Không thể công kích");
+                       // Form1.WriteLine(1, "Offline tự động đánh quái bị lỗi: Target[" + OffLine_TreoMay_CongKich_QuaiVat + "] hiện tại không phải Monter -> Không thể công kích");
                         return;
                     }
                 }

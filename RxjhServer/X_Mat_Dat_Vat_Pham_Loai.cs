@@ -320,7 +320,7 @@ namespace RxjhServer
                     if (flag)
                     {
                         players.ObtainGroundObjectsInTheReviewArea();
-                        Form1.WriteLine(1, $"[GetARangeOfPlayers] Gửi thông tin vật phẩm cho người chơi: {players.UserName}");
+                     //   Form1.WriteLine(1, $"[GetARangeOfPlayers] Gửi thông tin vật phẩm cho người chơi: {players.UserName}");
                     }
                 }
             }
