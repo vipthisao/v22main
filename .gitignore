@@ -1,0 +1,6 @@
+# Thư mục của Visual Studio
+.vs/
+
+# Thư mục build
+/bin/
+/obj/
