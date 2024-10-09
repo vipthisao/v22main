@@ -3324,6 +3324,153 @@ namespace RxjhServer
         //		}
         //	}
         //}
+        //     public void DoiMoi_NPC_HoiSinhSoLieu()
+        //     {
+        //         int num = 0;
+        //         try
+        //         {
+        //             if (this.TuDongHoiSinh != null)
+        //             {
+        //                 this.NPCDeath = false;
+        //                 num = 1;
+        //                 this.Rxjh_HP = this.Max_Rxjh_HP;
+        //                 num = 2;
+
+        //                 bool flag = this._FLD_PID != 15349 && this._FLD_PID != 15350;
+        //                 if (flag)
+        //                 {
+        //                     num = 3;
+        //                     bool flag2 = this._FLD_PID != 15121 && this._FLD_PID != 15122;
+        //                     if (flag2)
+        //                     {
+        //                         num = 4;
+        //                         Random random = new Random();
+        //                         num = 5;
+        //                         int num2 = new Random(World.GetRandomSeed()).Next(0, 5);
+        //                         num = 6;
+        //                         double num3 = random.NextDouble() * 50.0;
+        //                         double num4 = random.NextDouble() * 50.0;
+        //                         num = 7;
+        //                         bool flag3 = num2 == 0;
+        //                         if (flag3)
+        //                         {
+        //                             num = 8;
+        //                             this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
+        //                             num = 9;
+        //                             this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
+        //                         }
+        //                         else
+        //                         {
+        //                             bool flag4 = num2 == 1;
+        //                             if (flag4)
+        //                             {
+        //                                 num = 10;
+        //                                 this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
+        //                                 num = 11;
+        //                                 this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
+        //                             }
+        //                             else
+        //                             {
+        //                                 bool flag5 = num2 == 2;
+        //                                 if (flag5)
+        //                                 {
+        //                                     num = 12;
+        //                                     this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
+        //                                     num = 13;
+        //                                     this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
+        //                                 }
+        //                                 else
+        //                                 {
+        //                                     num = 14;
+        //                                     this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
+        //                                     num = 15;
+        //                                     this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
+        //                                 }
+        //                             }
+        //                         }
+        //                     }
+        //                     else
+        //                     {
+        //                         num = 16;
+        //                         this.Rxjh_X = this.Rxjh_cs_X;
+        //                         num = 17;
+        //                         this.Rxjh_Y = this.Rxjh_cs_Y;
+        //                     }
+        //                 }
+        //                 else
+        //                 {
+        //                     num = 18;
+        //                     this.Rxjh_X = this.Rxjh_cs_X;
+        //                     num = 19;
+        //                     this.Rxjh_Y = this.Rxjh_cs_Y;
+        //                 }
+
+        //                 num = 20;
+        //                 this.Rxjh_Z = this.Rxjh_cs_Z;
+
+        //                 using (SendingClass sendingClass = new SendingClass())
+        //                 {
+        //                     num = 21;
+        //                     sendingClass.Write4(1);
+        //                     sendingClass.Write4(this.FLD_INDEX);
+        //                     sendingClass.Write4(this.FLD_INDEX);
+        //                     sendingClass.Write2(this.FLD_PID);
+        //                     sendingClass.Write2(1);
+        //                     sendingClass.Write4(this.Rxjh_HP);
+        //                     sendingClass.Write4(this.Max_Rxjh_HP);
+        //                     sendingClass.Write(this.Rxjh_X);
+        //                     sendingClass.Write(this.Rxjh_Z);
+        //                     sendingClass.Write(this.Rxjh_Y);
+        //                     sendingClass.Write4(0);
+        //                     sendingClass.Write(this.FLD_FACE1);
+        //                     sendingClass.Write(this.FLD_FACE2);
+        //                     sendingClass.Write(this.Rxjh_X);
+        //                     sendingClass.Write(this.Rxjh_Z);
+        //                     sendingClass.Write(this.Rxjh_Y);
+        //                     sendingClass.Write4(0);
+        //                     sendingClass.Write4(0);
+        //                     sendingClass.Write4(12);
+        //                     sendingClass.Write4(0);
+        //                     sendingClass.Write4(0);
+        //                     sendingClass.Write4(uint.MaxValue);
+
+        //                     this.SendCurrentRangeBroadcastData(sendingClass, 31488, this.FLD_INDEX);
+        //                 }
+
+        //                 num = 22;
+        //                 if (this.TuDongHoiSinh != null)
+        //                 {
+        //                     this.TuDongHoiSinh.Enabled = false;
+        //                     this.TuDongHoiSinh.Close();
+        //                     this.TuDongHoiSinh.Dispose();
+        //                     this.TuDongHoiSinh = null;
+        //                 }
+        //             }
+        //         }
+        //         catch (Exception ex)
+        //         {
+        //             // Ghi log lỗi với thông tin chi tiết
+        //             Form1.WriteLine(1, $"DoiMoi_NPC_HoiSinhSoLieu error: PID={this.FLD_PID} | Name={this.Name} | iErr={num} | Message={ex.Message}");
+
+        //             if (this.TuDongHoiSinh != null)
+        //             {
+        //                 this.TuDongHoiSinh.Close();
+        //                 this.TuDongHoiSinh.Dispose();
+        //                 this.TuDongHoiSinh = null;
+        //             }
+        //         }
+
+        //finally
+        //         {
+        //             if (this.TuDongHoiSinh != null)
+        //             {
+        //                 this.TuDongHoiSinh.Close();
+        //                 this.TuDongHoiSinh.Dispose();
+        //                 this.TuDongHoiSinh = null;
+        //             }
+        //         }
+        //     }
+
         public void DoiMoi_NPC_HoiSinhSoLieu()
         {
             int num = 0;
@@ -3336,6 +3483,12 @@ namespace RxjhServer
                     this.Rxjh_HP = this.Max_Rxjh_HP;
                     num = 2;
 
+                    // Kiểm tra giá trị null trước khi sử dụng
+                    if (this._FLD_PID == null)
+                    {
+                        throw new Exception("FLD_PID is null");
+                    }
+
                     bool flag = this._FLD_PID != 15349 && this._FLD_PID != 15350;
                     if (flag)
                     {
@@ -3344,56 +3497,52 @@ namespace RxjhServer
                         if (flag2)
                         {
                             num = 4;
-                            Random random = new Random();
+
+                            // Sử dụng một đối tượng Random duy nhất
+                            Random random = new Random(World.GetRandomSeed());
                             num = 5;
-                            int num2 = new Random(World.GetRandomSeed()).Next(0, 5);
+                            int num2 = random.Next(0, 5);
                             num = 6;
                             double num3 = random.NextDouble() * 50.0;
                             double num4 = random.NextDouble() * 50.0;
                             num = 7;
+
+                            // Kiểm tra các giá trị tọa độ trước khi sử dụng
+                            if (this.Rxjh_cs_X == null || this.Rxjh_cs_Y == null)
+                            {
+                                throw new Exception("Rxjh_cs_X or Rxjh_cs_Y is null");
+                            }
+
                             bool flag3 = num2 == 0;
                             if (flag3)
                             {
                                 num = 8;
                                 this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
-                                num = 9;
                                 this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
+                            }
+                            else if (num2 == 1)
+                            {
+                                num = 10;
+                                this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
+                                this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
+                            }
+                            else if (num2 == 2)
+                            {
+                                num = 12;
+                                this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
+                                this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
                             }
                             else
                             {
-                                bool flag4 = num2 == 1;
-                                if (flag4)
-                                {
-                                    num = 10;
-                                    this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
-                                    num = 11;
-                                    this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
-                                }
-                                else
-                                {
-                                    bool flag5 = num2 == 2;
-                                    if (flag5)
-                                    {
-                                        num = 12;
-                                        this.Rxjh_X = this.Rxjh_cs_X + (float)num3;
-                                        num = 13;
-                                        this.Rxjh_Y = this.Rxjh_cs_Y - (float)num4;
-                                    }
-                                    else
-                                    {
-                                        num = 14;
-                                        this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
-                                        num = 15;
-                                        this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
-                                    }
-                                }
+                                num = 14;
+                                this.Rxjh_X = this.Rxjh_cs_X - (float)num3;
+                                this.Rxjh_Y = this.Rxjh_cs_Y + (float)num4;
                             }
                         }
                         else
                         {
                             num = 16;
                             this.Rxjh_X = this.Rxjh_cs_X;
-                            num = 17;
                             this.Rxjh_Y = this.Rxjh_cs_Y;
                         }
                     }
@@ -3401,7 +3550,6 @@ namespace RxjhServer
                     {
                         num = 18;
                         this.Rxjh_X = this.Rxjh_cs_X;
-                        num = 19;
                         this.Rxjh_Y = this.Rxjh_cs_Y;
                     }
 
@@ -3459,8 +3607,7 @@ namespace RxjhServer
                     this.TuDongHoiSinh = null;
                 }
             }
-			
-			finally
+            finally
             {
                 if (this.TuDongHoiSinh != null)
                 {
@@ -3470,6 +3617,8 @@ namespace RxjhServer
                 }
             }
         }
+
+
         //public void DoiMoi_NPC_HoiSinhSoLieu()
         //{
         //    int num = 0;

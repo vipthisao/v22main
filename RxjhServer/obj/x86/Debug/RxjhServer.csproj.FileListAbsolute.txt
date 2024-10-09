@@ -1,32 +1,12 @@
-D:\v22-main\v22-main\RxjhServer\bin\Debug\RxjhServer.exe.config
-D:\v22-main\v22-main\RxjhServer\bin\Debug\RxjhServer.exe
-D:\v22-main\v22-main\RxjhServer\bin\Debug\RxjhServer.pdb
-D:\v22-main\v22-main\RxjhServer\bin\Debug\LuaInterface.dll
-D:\v22-main\v22-main\RxjhServer\bin\Debug\Newtonsoft.Json.dll
-D:\v22-main\v22-main\RxjhServer\bin\Debug\lua51.dll
-D:\v22-main\v22-main\RxjhServer\bin\Debug\Newtonsoft.Json.xml
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.csproj.AssemblyReference.cache
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.BinIP.resources
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.CheckStore.resources
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.Form1.resources
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.Form2.resources
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.frmCreateItem.resources
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.ItemInfo.resources
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.NetSet.resources
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.NpcList.resources
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.Properties.Resources.resources
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.UserList.resources
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.csproj.GenerateResource.cache
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.csproj.CoreCompileInputs.cache
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.csproj.CopyComplete
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.exe
-D:\v22-main\v22-main\RxjhServer\obj\x86\Debug\RxjhServer.pdb
 D:\v22-main\v22-main 2\RxjhServer\bin\Debug\RxjhServer.exe.config
 D:\v22-main\v22-main 2\RxjhServer\bin\Debug\RxjhServer.exe
 D:\v22-main\v22-main 2\RxjhServer\bin\Debug\RxjhServer.pdb
-D:\v22-main\v22-main 2\RxjhServer\bin\Debug\LuaInterface.dll
-D:\v22-main\v22-main 2\RxjhServer\bin\Debug\Newtonsoft.Json.dll
 D:\v22-main\v22-main 2\RxjhServer\bin\Debug\lua51.dll
+D:\v22-main\v22-main 2\RxjhServer\bin\Debug\LuaInterface.dll
+D:\v22-main\v22-main 2\RxjhServer\bin\Debug\MoonSharp.Interpreter.dll
+D:\v22-main\v22-main 2\RxjhServer\bin\Debug\Newtonsoft.Json.dll
+D:\v22-main\v22-main 2\RxjhServer\bin\Debug\MoonSharp.Interpreter.pdb
+D:\v22-main\v22-main 2\RxjhServer\bin\Debug\MoonSharp.Interpreter.xml
 D:\v22-main\v22-main 2\RxjhServer\bin\Debug\Newtonsoft.Json.xml
 D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.csproj.AssemblyReference.cache
 D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.BinIP.resources
@@ -38,37 +18,10 @@ D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.ItemInfo.resources
 D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.NetSet.resources
 D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.NpcList.resources
 D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.Properties.Resources.resources
+D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.UserIdList.resources
 D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.UserList.resources
 D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.csproj.GenerateResource.cache
 D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.csproj.CoreCompileInputs.cache
+D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.csproj.Up2Date
 D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.exe
 D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.pdb
-D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.UserIdList.resources
-D:\v22-main\v22-main 2\RxjhServer\obj\x86\Debug\RxjhServer.csproj.Up2Date
-D:\v22-main\v22-main 2\RxjhServer\bin\Debug\MoonSharp.Interpreter.dll
-D:\v22-main\v22-main 2\RxjhServer\bin\Debug\MoonSharp.Interpreter.pdb
-D:\v22-main\v22-main 2\RxjhServer\bin\Debug\MoonSharp.Interpreter.xml
-D:\v22 github team\v22main\RxjhServer\bin\Debug\RxjhServer.exe.config
-D:\v22 github team\v22main\RxjhServer\bin\Debug\RxjhServer.exe
-D:\v22 github team\v22main\RxjhServer\bin\Debug\RxjhServer.pdb
-D:\v22 github team\v22main\RxjhServer\bin\Debug\MoonSharp.Interpreter.dll
-D:\v22 github team\v22main\RxjhServer\bin\Debug\Newtonsoft.Json.dll
-D:\v22 github team\v22main\RxjhServer\bin\Debug\MoonSharp.Interpreter.pdb
-D:\v22 github team\v22main\RxjhServer\bin\Debug\MoonSharp.Interpreter.xml
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.csproj.AssemblyReference.cache
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.BinIP.resources
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.CheckStore.resources
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.Form1.resources
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.Form2.resources
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.frmCreateItem.resources
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.ItemInfo.resources
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.NetSet.resources
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.NpcList.resources
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.Properties.Resources.resources
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.UserIdList.resources
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.UserList.resources
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.csproj.GenerateResource.cache
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.csproj.CoreCompileInputs.cache
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.csproj.Up2Date
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.exe
-D:\v22 github team\v22main\RxjhServer\obj\x86\Debug\RxjhServer.pdb
